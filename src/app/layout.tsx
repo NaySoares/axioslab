@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Cormorant_Garamond, Geist_Mono } from "next/font/google";
+import { Navbar } from "../components/Navbar/Navbar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import "./globals.css"
+
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-cormorant-garamond",
   subsets: ["latin"],
 });
 
@@ -23,10 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistMono.variable} ${cormorantGaramond.variable} antialiased`}
       >
+         <Navbar />
         {children}
       </body>
     </html>
