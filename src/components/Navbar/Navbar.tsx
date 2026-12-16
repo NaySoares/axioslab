@@ -3,17 +3,26 @@ import { ItemNavbar } from "./ItemNavbar";
 
 export function Navbar() {
   return (
-    <nav className="fixed w-full py-4 px-16 flex items-center justify-between z-50 backdrop-blur-md">
-      <div className="text-xl text-textPrimary font-bold">
-        <Link href="/#about" className="no-underline">
+    <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-[#0a0a0a]/70">
+      <nav
+        aria-label="Navegação principal"
+        className="mx-auto flex w-full max-w-400 items-center justify-between gap-4 px-4 py-4 sm:px-8 lg:px-16"
+      >
+        <Link
+          href="/#inicio"
+          className="font-display text-xl font-bold text-textPrimary no-underline"
+        >
           E. Soares
         </Link>
-      </div>
-      <div className="space-x-4">
-        <ItemNavbar href="/#about">Início</ItemNavbar>
-        <ItemNavbar href="/blog">Blog</ItemNavbar>
-        {/* <ItemNavbar href="#contact">Contato</ItemNavbar> */}
-      </div>
-    </nav>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <ItemNavbar href="/#inicio">Início</ItemNavbar>
+          <ItemNavbar href="/#projetos">Projetos</ItemNavbar>
+          <ItemNavbar href="/blog/">Blog</ItemNavbar>
+          <ItemNavbar href="mailto:elienay.soares07@gmail.com?subject=Contato%20pelo%20site">
+            Contato
+          </ItemNavbar>
+        </div>
+      </nav>
+    </header>
   );
 }

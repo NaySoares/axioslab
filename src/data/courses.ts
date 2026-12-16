@@ -2,7 +2,8 @@ export interface ICourse {
   id: string;
   title: string;
   url: string;
-  endDate: Date;
+  /** "AAAA-MM" */
+  endDate: string;
   organization: string;
   hours: number;
 }
@@ -11,33 +12,33 @@ export const courses: ICourse[] = [
   {
     id: "nodejs",
     title: "Formação em Node.js",
-    endDate: new Date("2021-06-01"),
+    endDate: "2021-06",
     organization: "Rocketseat",
     url: "https://www.rocketseat.com.br/",
-    hours: 74
+    hours: 74,
   },
   {
     id: "reactjs",
     title: "Formação em React.js",
-    endDate: new Date("2022-06-01"),
+    endDate: "2022-06",
     organization: "Rocketseat",
     url: "https://www.rocketseat.com.br/",
-    hours: 90
+    hours: 90,
   },
   {
     id: "javascript-avancado",
     title: "JavaScript Avançado",
-    endDate: new Date("2023-03-14"),
+    endDate: "2023-03",
     organization: "IFMG",
     url: "https://mais.ifmg.edu.br/maisifmg/",
-    hours: 80
+    hours: 80,
   },
   {
     id: "gestao-containers-docker",
     title: "Gestão de containers com Docker",
-    endDate: new Date("2021-03-14"),
+    endDate: "2021-03",
     organization: "ESR - RNP",
     url: "https://esr.rnp.br/",
-    hours: 30
-  }
-]
+    hours: 30,
+  },
+];

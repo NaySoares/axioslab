@@ -1,7 +1,8 @@
 import { findSkillUsage, focusElement } from "@/src/utils/skill";
 import { ISkill } from "../../data/";
 import { motion } from "framer-motion";
-import { getYearByDate } from "@/src/utils/date";
+import { getYear } from "@/src/utils/date";
+import { useEffect } from "react";
 
 const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) => {
   const { professional, education, projects } = findSkillUsage(skill.id);
@@ -24,7 +25,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
           <div className="space-y-0" key={item!.id}>
             <button
               type="button"
-              className="cursor-pointer group flex w-full items-center gap-2.5 py-2.5 text-left transition-colors hover:text-textPrimary focus:outline-none first:pt-0" aria-label={`Go to ${item.position} at ${item.company}`}
+              className="cursor-pointer group flex w-full items-center gap-2.5 py-2.5 text-left transition-colors hover:text-textPrimary focus:outline-none first:pt-0" aria-label={`Ir para ${item.position} em ${item.company}`}
               onClick={() => handleItemClick(item.id)}
             >
               <div className="min-w-0 flex-1">
@@ -32,7 +33,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
                   {item.position}
                 </div>
                 <div className="mt-0.5 truncate text-[11px] leading-snug text-textSecondary">
-                  {item.company} · {getYearByDate(item.initialDate)} – {getYearByDate(item.endDate)}
+                  {item.company} · {getYear(item.initialDate)} – {item.endDate ? getYear(item.endDate) : "atual"}
                 </div>
               </div>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-[#404040] group-hover:text-[#6b6b6b]">
@@ -59,7 +60,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
             <button
               type="button"
               className="cursor-pointer group flex w-full items-center gap-2.5 py-2.5 text-left transition-colors hover:text-textPrimary focus:outline-none first:pt-0"
-              aria-label={`Go to ${item.course} at ${item.institution}`}
+              aria-label={`Ir para ${item.course} em ${item.institution}`}
               onClick={() => handleItemClick(item.id)}
             >
               <div className="min-w-0 flex-1">
@@ -67,7 +68,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
                   {item.course}
                 </div>
                 <div className="mt-0.5 truncate text-[11px] leading-snug text-textSecondary">
-                  {item.institution} · {getYearByDate(item.initialDate)} – {getYearByDate(item.endDate)}
+                  {item.institution} · {getYear(item.initialDate)} – {getYear(item.endDate)}
                 </div>
               </div>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-[#404040] group-hover:text-[#6b6b6b]">
@@ -94,7 +95,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
             <button
               type="button"
               className="cursor-pointer group flex w-full items-center gap-2.5 py-2.5 text-left transition-colors hover:text-textPrimary focus:outline-none first:pt-0"
-              aria-label={`Go to ${item.name}`}
+              aria-label={`Ir para o projeto ${item.name}`}
               onClick={() => handleItemClick(item.id)}
             >
               <div className="min-w-0 flex-1">
@@ -151,25 +152,33 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
 }
 
 export function SkillCard({ skill, onClose }: { skill: ISkill; onClose: () => void; }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
      <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0}}
       transition={{ duration: 0.1, ease: "linear" }}
-      role="dialog"
-      className="fixed z-50 grid gap-4 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:max-w-lg left-6 bottom-6 right-auto top-auto w-full max-w-75 translate-x-0 translate-y-0 rounded-lg border border-[#333]/25 bg-[#141414] p-0 shadow-none ring-1 ring-[#333]/20 sm:left-8 sm:bottom-8 font-geistMono"
+      role="dialog" aria-label={`Onde usei ${skill.skill}`}
+      className="fixed bottom-4 left-4 right-4 z-50 grid max-w-80 gap-4 rounded-lg border border-[#333]/60 bg-surface p-0 font-geistMono shadow-2xl sm:bottom-8 sm:left-8 sm:right-auto"
       tabIndex={-1}>
         <div className="border-b border-[#262626]/40 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 id="radix-_r_l_" data-slot="dialog-title" className="text-sm font-medium leading-tight text-[#f5f5f0]">
+            <h2 className="text-sm font-medium leading-tight text-[#f5f5f0]">
               {skill.skill}
             </h2>
             <div className="flex flex-wrap gap-1">
-              {skill.category.map((category, index) => {
+              {skill.category.map((category) => {
                 if (category === "Tudo") return null;
 
                 return (
-                  <span key={index} className="rounded border border-[#333]/40 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-[#6b6b6b]">
+                  <span key={category} className="rounded border border-[#333]/40 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-[#6b6b6b]">
                     {category}
                   </span>
                 )})}
@@ -182,7 +191,7 @@ export function SkillCard({ skill, onClose }: { skill: ISkill; onClose: () => vo
         <button
           type="button"
           data-slot="dialog-close"
-          className="rounded-xs cursor-pointer focus:outline-hidden absolute right-4 top-4 opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&amp;_svg:not([className*='size-'])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 cursor-poiter" onClick={onClose}
+          className="absolute right-3 top-3 cursor-pointer rounded p-1 text-textSecondary transition-colors hover:text-textPrimary" onClick={onClose} aria-label="Fechar"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M18 6 6 18"></path>

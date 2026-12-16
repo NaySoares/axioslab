@@ -1,7 +1,18 @@
-export function ItemNavbar({ href, children }: { href: string; children: React.ReactNode }) {
+import Link from "next/link";
+
+export function ItemNavbar({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   return (
-    <a href={href} className="hover:text-textPrimary text-textSecondary">
+    <Link
+      href={href}
+      className="text-sm text-textSecondary transition-colors hover:text-textPrimary"
+    >
       {children}
-    </a>
+    </Link>
   );
 }

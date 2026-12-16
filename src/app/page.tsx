@@ -1,277 +1,157 @@
-"use client";
-
-import { BackgroundGrid } from "../components/BackgroundGrid";
-import { motion } from "framer-motion";
-import { MarkSubtitle } from "../components/MarkSubtitle";
 import Image from "next/image";
+import { BackgroundGrid } from "../components/BackgroundGrid";
+import { MarkSubtitle } from "../components/MarkSubtitle";
 import { Skills } from "../components/Skills/Skills";
 import { Certifications } from "../components/Certifications/Certifications";
-import { EducationJourney } from "../components/Experiences/EducatationJourney";
+import { EducationJourney } from "../components/Experiences/EducationJourney";
 import { ProfessionalJourney } from "../components/Experiences/ProfessionalJourney";
 import { Footer } from "../components/Footer";
-import { Button } from "../components/Button";
-import { ContactCard } from "../components/ContactCard";
-import { useState } from "react";
+import { LinkButton } from "../components/Button";
+import { Projects } from "../components/Projects/Projects";
+import { Stats } from "../components/Stats";
+import { Reveal } from "../components/Reveal";
+import { HeroIntro } from "../components/HeroIntro";
+
+const sectionClass =
+  "mx-auto w-full max-w-400 px-4 py-10 sm:px-8 md:py-14 lg:px-16 2xl:px-24";
 
 export default function Home() {
-  const [isFormOpen, setIsFormOpen] = useState(false);
-
-  const onSubmitForm = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsFormOpen(false);
-    alert("Teste: Formulário enviado com sucesso!");
-  };
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        duration: 0.8,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-  };
-
   return (
-    <>
-      <BackgroundGrid>
-        <main className="relative mx-auto max-w-400 flex min-h-screen justify-center font-sans flex-col gap-2 md:gap-8 p-4 md:p-16">
-          <section
-            id="about"
-            className="relative flex-1 w-full min-h-[80vh] flex flex-col md:flex-row justify-start items-start gap-6 md:gap-20 md:p-12 text-left"
-          >
-            <motion.div
-              className="absolute right-4 md:right-15 2xl:right-30 top-15 hidden md:block"
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: false, amount: 0.4 }}
-            >
-              <svg width="600" height="600" viewBox="0 0 600 600" fill="none">
-                <motion.circle
-                  cx="300"
-                  cy="300"
-                  r="298"
-                  stroke="#E8DFD3"
-                  strokeWidth="2"
-                  fill="none"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 0.9 }}
-                  transition={{ duration: 2.5, ease: "easeOut" }}
-                />
+    <BackgroundGrid>
+      <main className="relative flex min-h-screen flex-col font-sans">
+        {/* Hero */}
+        <section
+          id="inicio"
+          className="relative mx-auto flex w-full max-w-400 flex-col justify-center px-4 pb-16 pt-28 sm:px-8 md:min-h-[92vh] md:pt-32 lg:px-16 2xl:px-24"
+        >
+          <HeroIntro />
+        </section>
 
-                <motion.circle
-                  cx="300"
-                  cy="300"
-                  r="220"
-                  stroke="#7A756E"
-                  strokeWidth="1"
-                  fill="none"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 0.6 }}
-                  transition={{ duration: 2, ease: "easeOut", delay: 0.3 }}
-                />
-
-                <motion.circle
-                  cx="300"
-                  cy="300"
-                  r="180"
-                  stroke="rgba(255,255,255,0.25)"
-                  strokeWidth="1"
-                  fill="none"
-                  animate={{
-                    scale: [1, 1.6],
-                    opacity: [0.5, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeOut",
-                  }}
-                />
-
-                <motion.circle
-                  cx="300"
-                  cy="300"
-                  r="180"
-                  stroke="rgba(201,184,150,0.25)"
-                  strokeWidth="1"
-                  fill="none"
-                  animate={{
-                    scale: [1, 1.8],
-                    opacity: [0.4, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeOut",
-                    delay: 1.5,
-                  }}
-                />
-              </svg>
-            </motion.div>
-
-            <motion.div
-              className="relative pt-16 md:pt-0  md:top-35 flex flex-col gap-6 md:gap-8"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
-            >
-              <MarkSubtitle color="bg-torii">Fullstack Developer</MarkSubtitle>
-
-              <h1 className="flex flex-col gap-1">
-                <motion.span
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1.5, ease: "easeOut", delay: 0.8 }}
-                  className="block font-display text-4xl sm:text-5xl md:text-7xl font-light tracking-[-1px] text-textPrimary"
-                >
-                  Elienai
-                </motion.span>
-                <motion.span
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1.5, ease: "easeOut", delay: 1.0 }}
-                  className="block font-display text-5xl sm:text-6xl md:text-[88px] font-bold tracking-[3px] md:tracking-[6px] text-textPrimary"
-                >
-                  SOARES
-                </motion.span>
-              </h1>
-              <motion.p
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.5, ease: "easeOut", delay: 1.3 }}
-                className="max-w-130 font-body text-[15px] md:text-[20px] font-light leading-normal text-textSecondary"
-              >
-                Eu desenvolvo aplicações web de alta performance e sistemas robustos e escaláveis, combinando conhecimento técnico com atenção aos detalhes.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.5, ease: "easeOut", delay: 1.6 }}
-                className="flex flex-row gap-4"
-              >
-                {/* <Button text="Entre em contato" onClick={() => setIsFormOpen(true)} iconContact /> */}
-                  <a
-                    href="/docs/elienai_soares_cv.pdf"
-                    download
-                  >
-                    <Button text="Baixar currículo" onClick={() => {}} iconDownload />
-                  </a>
-              </motion.div>
-            </motion.div>
-          </section>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 3 }}
-          >
-            <section className="flex flex-col lg:flex-row gap-12 lg:gap-20 px-6 md:px-10 lg:px-16 2xl:px-24 py-2 md:py-6">
-              <div className="flex w-full lg:w-120 shrink-0 flex-col gap-6">
-                <MarkSubtitle color="bg-torii">Sobre</MarkSubtitle>
-                <div>
-                  <h2 className="font-display text-3xl md:text-[40px] font-normal text-textPrimary">
-                    Entre código e criatividade
-                  </h2>
-                </div>
-                <div>
-                  <p className="max-w-115 font-body text-[15px] md:text-[18px] font-light leading-normal text-textSecondary">
-                    Iniciei minha jornada no desenvolvimento de software em 2020, explorando uma variedade de tecnologias e linguagens de programação. Desde então, tenho me dedicado a aprimorar minhas habilidades e a criar soluções inovadoras.
-                    Essas habilidades me levaram a oportunidades incríveis em grandes empresas e setores, hoje aplico tudo que aprendi para ajudar a transformar suas ideias em realidade, entregando produtos de alta qualidade e impacto.
+        {/* Sobre */}
+        <section id="sobre" className={`${sectionClass} scroll-mt-24`}>
+          <Reveal>
+            <div className="flex flex-col gap-10 lg:flex-row lg:gap-20">
+              <div className="flex w-full shrink-0 flex-col gap-6 lg:w-120">
+                <MarkSubtitle>Sobre</MarkSubtitle>
+                <h2 className="font-display text-3xl font-normal text-textPrimary md:text-[40px]">
+                  Entre código e criatividade
+                </h2>
+                <div className="space-y-4 font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[18px]">
+                  <p>
+                    Sou desenvolvedor Full Stack em Belém, PA, disponível para
+                    trabalho remoto. Trabalho com Java, Spring Boot, React,
+                    TypeScript e Node.js construindo APIs REST e aplicações
+                    web para sistemas corporativos de alta criticidade —
+                    inclusive no setor de saúde, integrando laboratórios e
+                    hospitais como DASA, Fleury, Albert Einstein e
+                    Sírio-Libanês.
+                  </p>
+                  <p>
+                    Antes disso, passei pela infraestrutura e segurança da
+                    UFPA, onde migrei serviços para containers e cataloguei o
+                    parque digital da universidade. Essa mistura — produto,
+                    integração e infraestrutura — é o que levo para cada
+                    projeto, hoje também de forma independente, construindo o
+                    SalgaApp.
                   </p>
                 </div>
               </div>
-
-              <div className="flex flex-1 flex-row gap-4 opacity-100 transform-none">
-                <div className="relative h-100 w-full overflow-hidden bg-elevated">
+              <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="relative h-72 overflow-hidden rounded-lg bg-elevated sm:h-100">
                   <Image
-                    width={300}
-                    height={300}
-                    alt="Workspace — desk with laptop and coffee"
-                    loading="lazy"
-                    decoding="async"
-                    data-nimg="fill"
-                    className="object-cover object-center rounded-lg"
-                    style={{ position: "absolute", height: "100%", width: "100%", left: 0, top: 0, right: 0, bottom: 0, color: "transparent" }}
-                    sizes="100vw"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    alt="Foto de Elienai Soares trabalhando"
+                    className="object-cover object-center"
                     src="/dev/IMG_02.jpeg"
-                    />
+                  />
                 </div>
-                <div className="relative h-100 w-full overflow-hidden bg-elevated">
+                <div className="relative h-72 overflow-hidden rounded-lg bg-elevated sm:h-100">
                   <Image
-                    width={300}
-                    height={300}
-                    alt="Workspace — desk with laptop and coffee"
-                    loading="lazy"
-                    decoding="async"
-                    data-nimg="fill"
-                    className="object-cover object-center rounded-lg"
-                    style={{ position: "absolute", height: "100%", width: "100%", left: 0, top: 0, right: 0, bottom: 0, color: "transparent" }}
-                    sizes="100vw"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    alt="Foto de Elienai Soares em seu ambiente de trabalho"
+                    className="object-cover object-center"
                     src="/dev/IMG_01.jpeg"
-                    />
+                  />
                 </div>
               </div>
-            </section>
-          </motion.div>
+            </div>
+          </Reveal>
+          <div className="mt-12">
+            <Stats />
+          </div>
+        </section>
 
+        {/* Skills e certificações */}
+        <section id="skills" className={`${sectionClass} scroll-mt-24`}>
+          <Reveal>
+            <MarkSubtitle>Skills</MarkSubtitle>
+            <p className="mt-4 max-w-2xl font-body text-[15px] font-light text-textSecondary md:text-[17px]">
+              Clique em uma skill para ver onde eu a usei — experiência,
+              formação ou projeto.
+            </p>
+            <div className="mt-8 flex flex-col gap-8 lg:flex-row">
+              <Skills />
+              <Certifications />
+            </div>
+          </Reveal>
+        </section>
 
-          <motion.section
-            className="flex flex-col lg:flex-row gap-12 lg:gap-20 px-6 md:px-10 lg:px-16 2xl:px-24 py-2 md:py-6"
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-          >
-            <motion.div
-              className="flex flex-1 flex-col gap-10 transform-none px-10 md:px-2"
-              variants={item}
-            >
-                <MarkSubtitle color="bg-torii">SKILLS</MarkSubtitle>
-              <div className="flex w-full flex-1 shrink-0 gap-6 flex-row">
-                <Skills />
-                <Certifications />
+        {/* Experiências e educação */}
+        <section id="experiencias" className={`${sectionClass} scroll-mt-24`}>
+          <Reveal>
+            <MarkSubtitle>Trajetória</MarkSubtitle>
+            <div className="mt-8 grid grid-cols-1 gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+              <ProfessionalJourney />
+              <EducationJourney />
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Projetos */}
+        <section id="projetos" className={`${sectionClass} scroll-mt-24`}>
+          <Reveal>
+            <MarkSubtitle>Projetos</MarkSubtitle>
+            <h2 className="mt-4 font-display text-3xl font-normal text-textPrimary md:text-[40px]">
+              O que estou construindo
+            </h2>
+            <div className="mt-8">
+              <Projects />
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Contato */}
+        <section id="contato" className={`${sectionClass} scroll-mt-24`}>
+          <Reveal>
+            <div className="rounded-2xl border border-[#2a2a2a]/80 bg-elevated/95 px-6 py-10 text-center sm:px-10">
+              <h2 className="font-display text-3xl font-normal text-textPrimary md:text-[40px]">
+                Tem uma ideia ou uma vaga em mente?
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl font-body text-[15px] font-light text-textSecondary md:text-[17px]">
+                Estou em Belém, PA, e trabalho remotamente. O caminho mais
+                rápido é o e-mail — respondo por lá.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <LinkButton
+                  href="mailto:elienay.soares07@gmail.com?subject=Contato%20pelo%20site"
+                  text="Entrar em contato"
+                  icon="mail"
+                  variant="accent"
+                />
+                <LinkButton
+                  href="/docs/elienai_soares_cv.pdf"
+                  text="Baixar currículo"
+                  icon="download"
+                  download
+                />
               </div>
-            </motion.div>
-          </motion.section>
-
-          <motion.section
-            className="flex flex-col lg:flex-row gap-12 lg:gap-20 px-6 md:px-10 lg:px-16 2xl:px-24 py-2 md:py-6"
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-          >
-            <motion.div
-              className="flex flex-1 flex-col gap-10 transform-none px-10 md:px-2"
-              variants={item}
-            >
-              <MarkSubtitle color="bg-torii">Experiências</MarkSubtitle>
-              <div className="flex w-full flex-1 shrink-0 flex-row gap-6">
-                <ProfessionalJourney />
-                <EducationJourney />
-              </div>
-            </motion.div>
-          </motion.section>
-        </main>
-
-        <Footer />
-        {isFormOpen && (
-          <ContactCard
-            onClose={() => setIsFormOpen(false)}
-            onSubmit={(e) => {
-              onSubmitForm(e);
-            }}
-          />
-        )}
-      </BackgroundGrid>
-    </>
+            </div>
+          </Reveal>
+        </section>
+      </main>
+      <Footer />
+    </BackgroundGrid>
   );
 }
