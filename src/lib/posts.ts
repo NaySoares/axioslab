@@ -33,6 +33,9 @@ export interface IPost {
 
 const postsDir = path.join(process.cwd(), "content", "posts");
 
+/** Slugs que são rotas próprias do blog, não posts (ex.: a página da Estante). */
+const reservedSlugs = new Set(["estante"]);
+
 type FrontmatterValue = string | string[];
 
 function parseFrontmatter(raw: string): {
@@ -83,7 +86,7 @@ export function getAllPosts(): IPost[] {
   if (!fs.existsSync(postsDir)) return [];
   return fs
     .readdirSync(postsDir)
-    .filter((file) => file.endsWith(".md"))
+    .filter((file) => file.endsWith(".md") && !reservedSlugs.has(file.replace(/\.md$/, "")))
     .map((file) => {
       const slug = file.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(postsDir, file), "utf8");

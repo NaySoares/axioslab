@@ -20,23 +20,31 @@ function PostCard({ post, featured = false }: { post: PostSummary; featured?: bo
     >
       <Link
         href={`/blog/${post.slug}/`}
-        className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040]"
+        className={`group flex h-full overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040] ${
+          featured ? "flex-col sm:flex-row" : "flex-col"
+        }`}
         aria-label={`Ler: ${post.title}`}
       >
-        <div className={`relative w-full overflow-hidden bg-surface ${featured ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
+        <div
+          className={`relative shrink-0 overflow-hidden bg-surface ${
+            featured
+              ? "aspect-[16/10] w-full sm:aspect-auto sm:min-h-56 sm:w-64 lg:w-72"
+              : "aspect-[16/10] w-full"
+          }`}
+        >
           <Image
             fill
-            sizes={featured ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+            sizes={featured ? "(max-width: 640px) 100vw, 288px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             src={post.cover}
             alt={`Capa do post: ${post.title}`}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
-        <div className="flex flex-1 flex-col p-5 font-geistMono">
+        <div className={`flex flex-1 flex-col font-geistMono ${featured ? "justify-center p-5 sm:p-7" : "p-5"}`}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
             {post.subject}
           </p>
-          <h3 className={`mt-2 font-display font-bold leading-snug text-textPrimary ${featured ? "text-2xl md:text-4xl" : "text-xl"}`}>
+          <h3 className={`mt-2 font-display font-bold leading-snug text-textPrimary ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}>
             {post.title}
           </h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-textSecondary">

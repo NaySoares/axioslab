@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BackgroundGrid } from "@/src/components/BackgroundGrid";
 import { Footer } from "@/src/components/Footer";
 import { MarkSubtitle } from "@/src/components/MarkSubtitle";
-import { Estante } from "@/src/components/Blog/Estante";
+import { EstanteCard } from "@/src/components/Blog/EstanteCard";
 import { BlogList } from "@/src/components/Blog/BlogList";
 import { Reveal } from "@/src/components/Reveal";
 import { getAllPosts } from "@/src/lib/posts";
@@ -39,18 +39,13 @@ export default function BlogPage() {
           <h1 className="mt-4 font-display text-4xl font-bold text-textPrimary md:text-6xl">
             Leituras e textos
           </h1>
-          <p className="mt-4 max-w-2xl font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[17px]">
-            Primeiro a estante: os livros que li ou estou lendo, com nota e
-            comentário. Abaixo, os textos — escritos em Markdown e publicados
-            por commit, como código.
-          </p>
         </Reveal>
 
-        <div className="mt-14">
-          <Estante />
+        <div className="mt-10">
+          <EstanteCard />
         </div>
 
-        <section aria-labelledby="posts-titulo" className="mt-20">
+        <section aria-labelledby="posts-titulo" className="mt-16">
           <Reveal>
             <MarkSubtitle>Textos</MarkSubtitle>
             <h2

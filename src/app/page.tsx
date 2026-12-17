@@ -8,12 +8,11 @@ import { ProfessionalJourney } from "../components/Experiences/ProfessionalJourn
 import { Footer } from "../components/Footer";
 import { LinkButton } from "../components/Button";
 import { Projects } from "../components/Projects/Projects";
-import { Stats } from "../components/Stats";
 import { Reveal } from "../components/Reveal";
 import { HeroIntro } from "../components/HeroIntro";
 
 const sectionClass =
-  "mx-auto w-full max-w-400 px-4 py-10 sm:px-8 md:py-14 lg:px-16 2xl:px-24";
+  "mx-auto w-full max-w-400 px-4 py-12 sm:px-8 md:py-16 lg:px-16 2xl:px-24";
 
 export default function Home() {
   return (
@@ -22,7 +21,7 @@ export default function Home() {
         {/* Hero */}
         <section
           id="inicio"
-          className="relative mx-auto flex w-full max-w-400 flex-col justify-center px-4 pb-16 pt-28 sm:px-8 md:min-h-[92vh] md:pt-32 lg:px-16 2xl:px-24"
+          className="relative mx-auto flex w-full max-w-400 flex-col justify-center px-4 pb-12 pt-28 sm:px-8 md:pb-16 md:pt-32 lg:min-h-[88vh] lg:px-16 2xl:px-24"
         >
           <HeroIntro />
         </section>
@@ -38,21 +37,18 @@ export default function Home() {
                 </h2>
                 <div className="space-y-4 font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[18px]">
                   <p>
-                    Sou desenvolvedor Full Stack em Belém, PA, disponível para
-                    trabalho remoto. Trabalho com Java, Spring Boot, React,
-                    TypeScript e Node.js construindo APIs REST e aplicações
-                    web para sistemas corporativos de alta criticidade —
-                    inclusive no setor de saúde, integrando laboratórios e
-                    hospitais como DASA, Fleury, Albert Einstein e
-                    Sírio-Libanês.
+                    Este site é o meu laboratório. Trabalho com software há
+                    alguns anos — passei por infraestrutura e segurança numa
+                    universidade federal e por sistemas de saúde que não
+                    podem cair — e uso este espaço para registrar o que vou
+                    aprendendo no caminho: notas sobre código, os livros que
+                    estou lendo e os projetos que construo por conta
+                    própria, como o SalgaApp.
                   </p>
                   <p>
-                    Antes disso, passei pela infraestrutura e segurança da
-                    UFPA, onde migrei serviços para containers e cataloguei o
-                    parque digital da universidade. Essa mistura — produto,
-                    integração e infraestrutura — é o que levo para cada
-                    projeto, hoje também de forma independente, construindo o
-                    SalgaApp.
+                    Não é um portfólio no sentido comercial. É mais um
+                    caderno aberto: coisas que testei, coisas que quebrei e
+                    coisas que ainda estou tentando entender.
                   </p>
                 </div>
               </div>
@@ -78,9 +74,6 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-          <div className="mt-12">
-            <Stats />
-          </div>
         </section>
 
         {/* Skills e certificações */}
@@ -125,24 +118,26 @@ export default function Home() {
         {/* Contato */}
         <section id="contato" className={`${sectionClass} scroll-mt-24`}>
           <Reveal>
-            <div className="rounded-2xl border border-[#2a2a2a]/80 bg-elevated/95 px-6 py-10 text-center sm:px-10">
-              <h2 className="font-display text-3xl font-normal text-textPrimary md:text-[40px]">
-                Tem uma ideia ou uma vaga em mente?
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl font-body text-[15px] font-light text-textSecondary md:text-[17px]">
-                Estou em Belém, PA, e trabalho remotamente. O caminho mais
-                rápido é o e-mail — respondo por lá.
+            <div className="flex flex-col gap-6 border-t border-[#2a2a2a] pt-10 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-xl font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[17px]">
+                Se quiser falar comigo, meu e-mail é{" "}
+                <a
+                  href="mailto:elienay.soares07@gmail.com?subject=Contato%20pelo%20site"
+                  className="text-textPrimary underline decoration-torii decoration-2 underline-offset-4 hover:text-washi"
+                >
+                  elienay.soares07@gmail.com
+                </a>
+                . O currículo também fica aqui, para quem precisar.
               </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <LinkButton
                   href="mailto:elienay.soares07@gmail.com?subject=Contato%20pelo%20site"
-                  text="Entrar em contato"
+                  text="E-mail"
                   icon="mail"
-                  variant="accent"
                 />
                 <LinkButton
                   href="/docs/elienai_soares_cv.pdf"
-                  text="Baixar currículo"
+                  text="Currículo em PDF"
                   icon="download"
                   download
                 />

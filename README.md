@@ -1,13 +1,15 @@
-# Axios Lab — portfólio e blog de Elienai Soares
+# Axios Lab — site pessoal e blog de Elienai Soares
 
-Site pessoal de Elienai Soares, desenvolvedor Full Stack (Java, React, APIs
-REST e Cloud), em Belém, PA, disponível para trabalho remoto.
+Site pessoal de Elienai Soares: um laboratório com blog, leituras e
+projetos. Não é uma vitrine — é um caderno aberto de quem trabalha com
+software.
 
-- **Home**: apresentação, sobre, números da trajetória, skills clicáveis
-  (cada uma mostra onde foi usada), experiências, educação, certificações,
-  projetos e contato por e-mail.
-- **Blog** (`/blog/`): no topo, a **Estante** — livros lidos ou em leitura,
-  com nota, capa, comentário e download; abaixo, os posts.
+- **Home**: apresentação, sobre, skills clicáveis (cada uma mostra onde
+  foi usada), trajetória, educação, certificações e projetos, como
+  registro pessoal. O currículo fica disponível em PDF.
+- **Blog** (`/blog/`): no topo, o card fixo da **Estante**, que abre a
+  página própria dos livros (`/blog/estante/`, com busca, filtro
+  lido/lendo e ordenação); abaixo, os posts.
 
 O site é 100% estático (exportação do Next.js): não há backend, banco nem
 painel administrativo. Todo o conteúdo entra por commit.
@@ -36,9 +38,9 @@ pnpm build      # gera a exportação estática em out/
 content/posts/     posts do blog em Markdown (um .md por post)
 docs/DEPLOY.md     passo a passo de deploy (Vercel e S3 + CloudFront)
 public/            imagens, capas, currículo (public/docs/) e livros (public/books/)
-src/app/           rotas: /, /blog/, /blog/[slug]/, sitemap, robots, 404
+src/app/           rotas: /, /blog/, /blog/estante/, /blog/[slug]/, sitemap, robots, 404
 src/components/    componentes da interface
-src/data/          dados do portfólio (experiências, skills, projetos, livros…)
+src/data/          dados do site (experiências, skills, projetos, livros…)
 src/lib/posts.ts   leitura dos posts em tempo de build
 src/utils/         datas (pt-BR, sem bug de fuso) e skills
 ```
@@ -72,7 +74,10 @@ Tudo fica em `src/data/books.ts`, comentado no próprio arquivo: troque as
 entradas de exemplo pelos livros reais, coloque a capa em `public/books/` e
 o arquivo para download em `public/books/files/`, apontando `cover` e
 `downloadUrl`. Enquanto `downloadUrl` estiver vazio, o site mostra
-"Download em breve".
+"Download em breve". A página da Estante (`/blog/estante/`) tem busca,
+filtro lido/lendo e ordenação por nota, título ou mais recentes
+(`addedAt`), então a lista pode crescer sem mudar código. O slug
+`estante` é reservado: um post não pode se chamar `estante.md`.
 
 ## Placeholders para trocar
 
@@ -85,7 +90,7 @@ o arquivo para download em `public/books/files/`, apontando `cover` e
 
 ## Currículo
 
-O botão "Baixar currículo" aponta para `public/docs/elienai_soares_cv.pdf`.
+Os links "Currículo em PDF" apontam para `public/docs/elienai_soares_cv.pdf`.
 Para atualizar, substitua esse arquivo mantendo o nome.
 
 ## Deploy

@@ -25,14 +25,12 @@ export function Certifications() {
   return (
     <section
       aria-label="Certificações"
-      className="h-fit w-full overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 font-geistMono lg:max-w-90"
+      className="h-fit w-full font-geistMono lg:max-w-90"
     >
-      <div className="border-b border-[#2a2a2a]/60 px-5 py-3.5">
-        <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-textSecondary">
-          Certificações
-        </h3>
-      </div>
-      <ul className="flex flex-col">
+      <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-textSecondary">
+        Certificações
+      </h3>
+      <ul className="mt-2 flex flex-col">
         {certificates.map((certificate) => {
           const content = (
             <>
@@ -56,12 +54,12 @@ export function Certifications() {
                   href={certificate.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-[#1a1a1a]/50"
+                  className="flex items-center gap-3.5 px-1 py-3 transition-colors hover:bg-[#1a1a1a]/50"
                 >
                   {content}
                 </a>
               ) : (
-                <span className="flex items-center gap-3.5 px-5 py-3.5">{content}</span>
+                <span className="flex items-center gap-3.5 px-1 py-3">{content}</span>
               )}
             </li>
           );

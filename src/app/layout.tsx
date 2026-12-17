@@ -17,26 +17,17 @@ const geistMono = Geist_Mono({
 
 const siteUrl = "https://axioslab.com.br";
 const description =
-  "Portfólio e blog de Elienai Soares, desenvolvedor Full Stack (Java, React, APIs REST e Cloud) em Belém, PA, disponível para trabalho remoto.";
+  "Site pessoal de Elienai Soares: um laboratório com blog, leituras e projetos — notas sobre código, livros e as coisas que ele ainda está tentando entender.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Elienai Soares — Axios Lab",
+    default: "Axios Lab — Elienai Soares",
     template: "%s — Axios Lab",
   },
   description,
   authors: [{ name: "Elienai Soares", url: siteUrl }],
-  keywords: [
-    "Elienai Soares",
-    "desenvolvedor full stack",
-    "Java",
-    "React",
-    "Spring Boot",
-    "TypeScript",
-    "APIs REST",
-    "Axios Lab",
-  ],
+  keywords: ["Elienai Soares", "Axios Lab", "blog", "livros", "desenvolvimento de software"],
   openGraph: {
     type: "website",
     locale: "pt_BR",

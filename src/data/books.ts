@@ -10,6 +10,8 @@
  *    Enquanto `downloadUrl` estiver vazio, o site mostra "Download em breve".
  * 4. `rating` é a sua nota de 0 a 5 (aceita meio ponto, ex.: 4.5).
  * 5. `status`: "lido" ou "lendo".
+ * 6. `addedAt` ("AAAA-MM-DD") alimenta a ordenação "mais recentes"
+ *    da página da Estante (/blog/estante/). Sem ele, vale a ordem da lista.
  */
 export interface IBook {
   id: string;
@@ -24,6 +26,8 @@ export interface IBook {
   cover: string;
   /** Arquivo em public/, ex.: "/books/files/meu-livro.pdf". Vazio = "em breve". */
   downloadUrl: string;
+  /** Quando entrou na estante, "AAAA-MM-DD" (ordenação "mais recentes"). */
+  addedAt?: string;
 }
 
 export const booksIntro =
@@ -40,6 +44,7 @@ export const books: IBook[] = [
       "Comentário de exemplo: troque por duas ou três linhas sobre o que este livro mudou no seu jeito de pensar ou de trabalhar.",
     cover: "/books/exemplo-1.svg",
     downloadUrl: "",
+    addedAt: "2026-12-01",
   },
   {
     id: "exemplo-2",
@@ -51,6 +56,7 @@ export const books: IBook[] = [
       "Comentário de exemplo: como está sendo a leitura até aqui e para quem você indicaria.",
     cover: "/books/exemplo-2.svg",
     downloadUrl: "",
+    addedAt: "2026-12-10",
   },
   {
     id: "exemplo-3",
@@ -62,5 +68,6 @@ export const books: IBook[] = [
       "Comentário de exemplo: o capítulo ou a ideia que você mais revisita depois de terminar.",
     cover: "/books/exemplo-3.svg",
     downloadUrl: "",
+    addedAt: "2026-11-20",
   },
 ];
