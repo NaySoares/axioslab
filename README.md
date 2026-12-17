@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Axios Lab — portfólio e blog de Elienai Soares
 
-## Getting Started
+Site pessoal de Elienai Soares, desenvolvedor Full Stack (Java, React, APIs
+REST e Cloud), em Belém, PA, disponível para trabalho remoto.
 
-First, run the development server:
+- **Home**: apresentação, sobre, números da trajetória, skills clicáveis
+  (cada uma mostra onde foi usada), experiências, educação, certificações,
+  projetos e contato por e-mail.
+- **Blog** (`/blog/`): no topo, a **Estante** — livros lidos ou em leitura,
+  com nota, capa, comentário e download; abaixo, os posts.
+
+O site é 100% estático (exportação do Next.js): não há backend, banco nem
+painel administrativo. Todo o conteúdo entra por commit.
+
+## Stack
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion ·
+react-markdown (remark-gfm + rehype-highlight) · pnpm
+
+## Como rodar
+
+Pré-requisitos: Node.js 20+ e pnpm 10 (`corepack enable` ativa o pnpm na
+versão fixada no `package.json`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm lint
+pnpm typecheck
+pnpm build      # gera a exportação estática em out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+content/posts/     posts do blog em Markdown (um .md por post)
+docs/DEPLOY.md     passo a passo de deploy (Vercel e S3 + CloudFront)
+public/            imagens, capas, currículo (public/docs/) e livros (public/books/)
+src/app/           rotas: /, /blog/, /blog/[slug]/, sitemap, robots, 404
+src/components/    componentes da interface
+src/data/          dados do portfólio (experiências, skills, projetos, livros…)
+src/lib/posts.ts   leitura dos posts em tempo de build
+src/utils/         datas (pt-BR, sem bug de fuso) e skills
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como publicar um post
 
-## Learn More
+1. Crie `content/posts/meu-post.md` (o nome do arquivo vira o endereço:
+   `/blog/meu-post/`).
+2. Coloque a capa em `public/posts/` (ex.: `public/posts/meu-post.jpg`).
+3. Comece o arquivo com o cabeçalho abaixo e escreva em Markdown:
 
-To learn more about Next.js, take a look at the following resources:
+```markdown
+---
+title: "Título do post"
+description: "Resumo de uma ou duas linhas, usado na listagem e no compartilhamento."
+date: "2026-01-15"
+cover: "/posts/meu-post.jpg"
+subject: "Banco de Dados"
+skills: ["PostgreSQL", "Performance"]
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Texto do post em Markdown, com **negrito**, listas, tabelas e blocos de código.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. `pnpm build` para conferir e commit. A listagem, a página do post, os
+   metadados de compartilhamento e o sitemap são gerados automaticamente.
 
-## Deploy on Vercel
+## Como editar a Estante (livros)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Tudo fica em `src/data/books.ts`, comentado no próprio arquivo: troque as
+entradas de exemplo pelos livros reais, coloque a capa em `public/books/` e
+o arquivo para download em `public/books/files/`, apontando `cover` e
+`downloadUrl`. Enquanto `downloadUrl` estiver vazio, o site mostra
+"Download em breve".
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Placeholders para trocar
+
+- **Livros da Estante**: entradas de exemplo em `src/data/books.ts` e capas
+  `public/books/exemplo-*.svg`.
+- **Posts de exemplo**: arquivos `content/posts/exemplo-*.md`, marcados com
+  `[Exemplo]` no título.
+- **Link do SalgaApp**: `https://salgaapp.example.com` (fictício, marcado
+  "em breve") em `src/data/professional.ts` e `src/data/project.ts`.
+
+## Currículo
+
+O botão "Baixar currículo" aponta para `public/docs/elienai_soares_cv.pdf`.
+Para atualizar, substitua esse arquivo mantendo o nome.
+
+## Deploy
+
+Passo a passo completo, com prós e contras de cada caminho, em
+[docs/DEPLOY.md](docs/DEPLOY.md). Resumo: **Vercel** é o caminho
+recomendado para este site (deploy automático a cada push, preview por PR,
+HTTPS e domínio sem esforço); **S3 + CloudFront** também funciona porque a
+exportação é estática, e faz sentido se a preferência for manter tudo na AWS.

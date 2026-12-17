@@ -5,8 +5,10 @@ export interface IEducationExperience {
   course: string;
   imageUrl: string;
   url: string;
-  initialDate: Date;
-  endDate: Date;
+  /** "AAAA-MM" */
+  initialDate: string;
+  /** "AAAA-MM" */
+  endDate: string;
   status: "Atual" | "Graduado" | "Concluído" | "Incompleto";
   skills: string[];
 }
@@ -15,25 +17,13 @@ export const educationExperiences: IEducationExperience[] = [
   {
     index: 0,
     id: "unama",
-    institution: "Universidade da Amazônia",
+    institution: "Universidade da Amazônia (UNAMA) — Belém, PA",
     course: "Bacharelado em Ciência da Computação",
     imageUrl: "/education/unama-logo.png",
     url: "https://www.unama.br/institucional/nacional",
-    initialDate: new Date("2024-01-04"),
-    endDate: new Date("2027-12-01"),
+    initialDate: "2024-02",
+    endDate: "2027-12",
     status: "Atual",
-    skills: []
+    skills: [],
   },
-  {
-    index: 1,
-    id: "ufpa",
-    institution: "Universidade Federal do Pará",
-    course: "Mestrado em Ciência da Computação",
-    imageUrl: "/education/ufpa-logo.jpg",
-    url: "https://ppgcc.propesp.ufpa.br/index.php/br/",
-    initialDate: new Date("2026-01-04"),
-    endDate: new Date("2026-08-01"),
-    status: "Atual",
-    skills: []
-  }
-]
+];

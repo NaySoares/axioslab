@@ -1,3 +1,5 @@
+"use client";
+
 import { SkillBadge } from "./SkillBadge";
 import { SkillNav } from "./SkillNav"
 import { ISkill, skills } from "../../data";

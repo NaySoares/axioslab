@@ -12,7 +12,7 @@ export const skills: ISkill[] = [
   {
     id: "docker",
     skill: "Docker",
-    category: ["Devops", "Tudo"],
+    category: ["DevOps", "Tudo"],
     related: [
       {
         type: "professional",
@@ -29,6 +29,14 @@ export const skills: ISkill[] = [
       {
         type: "project",
         id: "tsundoku"
+      },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
       }
     ]
   },
@@ -49,6 +57,14 @@ export const skills: ISkill[] = [
         type: "professional",
         id: "ctic-estagio"
       },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
+      }
     ]
   },
   {
@@ -59,7 +75,7 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "touch"
-      },
+      }
     ]
   },
   {
@@ -89,7 +105,7 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "ctic"
-      },
+      }
     ]
   },
   {
@@ -130,7 +146,7 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "ctic"
-      },
+      }
     ]
   },
   {
@@ -150,6 +166,14 @@ export const skills: ISkill[] = [
         type: "professional",
         id: "ctic"
       },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
+      }
     ]
   },
   {
@@ -160,16 +184,24 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "touch"
-       },
-       {
+      },
+      {
         type: "professional",
         id: "ctic"
-       },
-       {
+      },
+      {
         type: "project",
         id: "tsundoku"
-       },
-     ]
+      },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
+      }
+    ]
   },
   {
     id: "nodejs",
@@ -187,6 +219,14 @@ export const skills: ISkill[] = [
       {
         type: "project",
         id: "tsundoku"
+      },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
       }
     ]
   },
@@ -228,6 +268,14 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "ctic"
+      },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
       }
     ]
   },
@@ -291,7 +339,7 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "ctic"
-      },
+      }
     ]
   },
   {
@@ -302,7 +350,7 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "ctic"
-      },
+      }
     ]
   },
   {
@@ -318,6 +366,14 @@ export const skills: ISkill[] = [
         type: "project",
         id: "tsundoku"
        },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
+      }
     ]
   },
   {
@@ -328,6 +384,10 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "ctic"
+      },
+      {
+        type: "professional",
+        id: "independente"
       }
     ]
   },
@@ -500,6 +560,14 @@ export const skills: ISkill[] = [
       {
         type: "professional",
         id: "touch"
+      },
+      {
+        type: "professional",
+        id: "independente"
+      },
+      {
+        type: "project",
+        id: "salgaapp"
       }
     ]
   }
