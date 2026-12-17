@@ -1,9 +1,7 @@
 import Image from "next/image";
-import { books, booksIntro, type IBook } from "../../data";
-import { MarkSubtitle } from "../MarkSubtitle";
-import { Reveal } from "../Reveal";
+import type { IBook } from "../../data";
 
-function Stars({ rating }: { rating: number }) {
+export function Stars({ rating }: { rating: number }) {
   const full = Math.floor(rating);
   const half = rating - full >= 0.5;
   return (
@@ -13,7 +11,7 @@ function Stars({ rating }: { rating: number }) {
       className="font-geistMono text-sm tracking-[2px] text-torii"
     >
       {"★".repeat(full)}
-      {half ? "⯨" : ""}
+      {half && "½"}
       <span className="text-[#404040]">
         {"★".repeat(5 - full - (half ? 1 : 0))}
       </span>
@@ -24,10 +22,10 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function BookCard({ book }: { book: IBook }) {
+export function BookCard({ book }: { book: IBook }) {
   return (
     <article className="flex h-full gap-4 rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 p-4 font-geistMono transition-colors hover:border-[#404040] sm:gap-5 sm:p-5">
-      <div className="relative aspect-[2/3] w-24 shrink-0 overflow-hidden rounded-md bg-surface sm:w-28">
+      <div className="relative aspect-2/3 w-24 shrink-0 overflow-hidden rounded-md bg-surface sm:w-40">
         <Image
           fill
           sizes="112px"
@@ -68,32 +66,5 @@ function BookCard({ book }: { book: IBook }) {
         )}
       </div>
     </article>
-  );
-}
-
-/** Seção fixa no topo do blog: leituras, antes de qualquer post. */
-export function Estante() {
-  return (
-    <section aria-labelledby="estante-titulo">
-      <Reveal>
-        <MarkSubtitle>Estante</MarkSubtitle>
-        <h2
-          id="estante-titulo"
-          className="mt-4 font-display text-3xl font-normal text-textPrimary md:text-[40px]"
-        >
-          O que estou lendo
-        </h2>
-        <p className="mt-4 max-w-2xl font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[17px]">
-          {booksIntro}
-        </p>
-      </Reveal>
-      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {books.map((book, index) => (
-          <Reveal key={book.id} delay={index * 0.08} className="h-full">
-            <BookCard book={book} />
-          </Reveal>
-        ))}
-      </div>
-    </section>
   );
 }

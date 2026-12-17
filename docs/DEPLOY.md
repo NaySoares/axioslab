@@ -50,7 +50,7 @@ na AWS (onde já vivem o e-mail e o SalgaApp).
 - Deploy automático a cada push e preview por PR, sem configurar nada.
 - HTTPS, domínio, CDN global e compressão resolvidos pela plataforma.
 - Rollback em um clique para qualquer deploy anterior.
-- Plano gratuito suficiente para um portfólio/blog.
+- Plano gratuito suficiente para um site pessoal/blog.
 - É a casa do Next.js: se um dia o site ganhar rotas dinâmicas, API ou
   otimização de imagens no servidor, nada precisa mudar de lugar.
 
@@ -124,7 +124,7 @@ na AWS (onde já vivem o e-mail e o SalgaApp).
 
 ## Recomendação
 
-**Vercel**, para este site, hoje: é um portfólio/blog estático atualizado
+**Vercel**, para este site, hoje: é um site pessoal/blog estático atualizado
 por commit, e o que ele mais precisa é publicar sem atrito — push na
 `main`, site no ar, preview em cada PR, HTTPS e domínio resolvidos. O
 custo é zero no plano Hobby e não há nada para manter.

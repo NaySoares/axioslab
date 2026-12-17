@@ -11,7 +11,7 @@ import path from "node:path";
  * description: "Resumo de uma ou duas linhas"
  * date: "2026-01-15"
  * cover: "/posts/minha-capa.jpg"
- * subject: "Banco de Dados"
+ * subject: "Tecnologia"  (categorias do filtro: Tecnologia, Curiosidades, Pensamentos)
  * skills: ["PostgreSQL", "Performance"]
  * ---
  * Conteúdo em Markdown...
@@ -32,6 +32,9 @@ export interface IPost {
 }
 
 const postsDir = path.join(process.cwd(), "content", "posts");
+
+/** Slugs que são rotas próprias do blog, não posts (ex.: a página da Estante). */
+const reservedSlugs = new Set(["estante"]);
 
 type FrontmatterValue = string | string[];
 
@@ -83,7 +86,7 @@ export function getAllPosts(): IPost[] {
   if (!fs.existsSync(postsDir)) return [];
   return fs
     .readdirSync(postsDir)
-    .filter((file) => file.endsWith(".md"))
+    .filter((file) => file.endsWith(".md") && !reservedSlugs.has(file.replace(/\.md$/, "")))
     .map((file) => {
       const slug = file.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(postsDir, file), "utf8");
@@ -95,7 +98,7 @@ export function getAllPosts(): IPost[] {
         description: asString(data.description),
         date: asString(data.date, "1970-01-01"),
         cover: asString(data.cover, "/posts/post-01.jpg"),
-        subject: asString(data.subject, "Blog"),
+        subject: asString(data.subject, "Tecnologia"),
         skills: asList(data.skills),
         content,
         readingMinutes: Math.max(1, Math.round(words / 200)),

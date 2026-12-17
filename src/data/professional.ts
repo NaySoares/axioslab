@@ -33,10 +33,10 @@ export const professionalExperiences: IProfessionalExperience[] = [
     position: "Estagiário de Suporte Técnico",
     isCurrent: false,
     description:
-      "Centro de Tecnologia da Informação e Comunicação da Universidade Federal do Pará, responsável pela infraestrutura de TI, redes, servidores e suporte aos usuários da universidade.",
+      "Foi onde comecei: o centro que cuida da infraestrutura de TI da UFPA. Entrei como estagiário de suporte e fui ficando.",
     technologies: ["Linux", "Docker", "PostgreSQL"],
     details: [
-      "Atuação na preparação de cursos e de máquinas para qualificação de servidores federais pela UFPA e pela RNP (Rede Nacional de Ensino e Pesquisa), em nível nacional.",
+      "Preparava cursos e máquinas para a qualificação de servidores federais pela UFPA e pela RNP. Aprendi mais de rede e de gente do que eu esperava.",
     ],
     skills: ["Linux", "Docker", "PostgreSQL"],
   },
@@ -52,7 +52,7 @@ export const professionalExperiences: IProfessionalExperience[] = [
     position: "Analista de Segurança e Infraestrutura",
     isCurrent: false,
     description:
-      "Centro de Tecnologia da Informação e Comunicação da Universidade Federal do Pará, responsável pela infraestrutura de TI, redes, servidores, segurança da informação e suporte aos usuários da universidade.",
+      "Depois do estágio, passei a cuidar de segurança e infraestrutura: servidores, redes e os sistemas que a universidade usa todos os dias.",
     technologies: [
       "Docker",
       "Kubernetes",
@@ -66,11 +66,11 @@ export const professionalExperiences: IProfessionalExperience[] = [
       "AWS",
     ],
     details: [
-      "Cataloguei cerca de 4.200 máquinas no mapeamento do parque digital da UFPA, cobrindo mais de 85% dos setores administrativos e laboratórios conectados à rede, como responsável direto pela customização, implementação e implantação do software de mapeamento.",
-      "Implantei ambiente Kubernetes e participei da migração de sistemas críticos institucionais de máquinas virtuais para contêineres Docker: 4 serviços migrados e 1 implantado do zero.",
-      "Reduzi o tempo médio de novos deploys dos serviços em cerca de 95%, de 35 minutos para 1 minuto e 30 segundos, aumentando a resiliência e facilitando deploys automatizados.",
-      "Atuei com times de segurança, redes e datacenter em análise e contingência de incidentes de segurança, como invasões, ataques DDoS e furto de identidade digital.",
-      "Realizei manutenção e atualização de redes de acesso, análises e configurações de firewall.",
+      "Customizei e implantei o software que mapeava o parque de máquinas da universidade — foi meu primeiro sistema de verdade em produção.",
+      "Participei da migração dos sistemas institucionais de máquinas virtuais para containers, com Kubernetes. Foi ali que infraestrutura virou assunto meu.",
+      "Com a migração, publicar uma versão nova deixou de ser um ritual demorado e virou rotina.",
+      "Trabalhei junto dos times de redes e datacenter em incidentes de segurança — invasões, DDoS, identidade digital roubada.",
+      "Também cuidava das redes de acesso e das configurações de firewall.",
     ],
     skills: [
       "Docker",
@@ -97,7 +97,7 @@ export const professionalExperiences: IProfessionalExperience[] = [
     position: "Desenvolvedor Full Stack",
     isCurrent: false,
     description:
-      "Empresa de tecnologia da saúde que fornece soluções digitais para grandes laboratórios e hospitais do Brasil, como Sírio-Libanês, Albert Einstein, Grupo DASA e Fleury, em uma rede que processa centenas de milhões de exames por ano e mais de 2 milhões de agendamentos mensais.",
+      "Empresa de tecnologia para laboratórios e hospitais. Foi onde passei a trabalhar com sistemas de saúde — software que, quando para, atrapalha exame e consulta de gente de verdade.",
     technologies: [
       "Java",
       "Spring Boot",
@@ -113,10 +113,10 @@ export const professionalExperiences: IProfessionalExperience[] = [
       "Docker",
     ],
     details: [
-      "Desenvolvi e mantive APIs REST em Java e Spring Boot e aplicações web em React integradas a sistemas LIS/HIS de grandes laboratórios e hospitais, incluindo Grupo DASA, Fleury, Hospital Israelita Albert Einstein, Hospital Sírio-Libanês e Beneficente Portuguesa.",
-      "Implementei testes de unidade, de integração e de regressão com JUnit, Mockito e Jest em ampla base de código, mantendo a qualidade das entregas e deploys sem intercorrências.",
-      "Coordenei o mapeamento de cobertura de testes em tarefas entregues em sprints anteriores.",
-      "Planejei e ministrei cursos para colaboradores com foco em migração e modernização do front-end dos sistemas com React.",
+      "Desenvolvi e mantive APIs em Java e Spring Boot e aplicações web em React, integradas aos sistemas internos de laboratórios e hospitais.",
+      "Escrevi testes de unidade, integração e regressão numa base de código grande e antiga — aprendi a mexer sem quebrar o que já funcionava.",
+      "Coordenei o mapeamento de cobertura de testes do que o time já tinha entregue.",
+      "Planejei e dei cursos internos sobre a migração do front-end para React. Ensinar foi um jeito bom de aprender.",
     ],
     skills: [
       "Java",
@@ -147,7 +147,7 @@ export const professionalExperiences: IProfessionalExperience[] = [
     position: "Desenvolvedor Full Stack independente",
     isCurrent: true,
     description:
-      "Construção do SalgaApp, o consultório digital da nutricionista: pacientes, medições e evolução, planos alimentares, agenda e o financeiro da prática em um só lugar. Produto próprio, do desenho à infraestrutura.",
+      "Período dedicado a construir produtos e projetos próprios, da ideia à publicação: decisões de produto, código, infraestrutura e tudo que fica entre uma coisa e outra.",
     technologies: [
       "React",
       "TypeScript",
@@ -159,9 +159,7 @@ export const professionalExperiences: IProfessionalExperience[] = [
       "Tailwind CSS",
     ],
     details: [
-      "Produto completo construído de forma independente: cadastro e histórico de pacientes, planos alimentares a partir de base de alimentos, agendamento e controle financeiro da prática.",
-      "Assinatura, e-mails transacionais, geração de PDFs e segurança de conta tratados como parte do produto, não como acessórios.",
-      "Link público em breve — o endereço acima ainda é fictício.",
+      "SalgaApp — consultório digital para nutricionistas, com pacientes, planos alimentares, agenda e o financeiro da prática. Link público em breve; o endereço ainda é fictício.",
     ],
     skills: [
       "React",

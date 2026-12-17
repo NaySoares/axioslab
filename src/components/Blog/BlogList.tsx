@@ -9,7 +9,7 @@ import { formatFullDate } from "@/src/utils/date";
 
 type PostSummary = Omit<IPost, "content">;
 
-function PostCard({ post, featured = false }: { post: PostSummary; featured?: boolean }) {
+function PostCard({ post }: { post: PostSummary }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -20,23 +20,23 @@ function PostCard({ post, featured = false }: { post: PostSummary; featured?: bo
     >
       <Link
         href={`/blog/${post.slug}/`}
-        className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040]"
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040] sm:flex-row"
         aria-label={`Ler: ${post.title}`}
       >
-        <div className={`relative w-full overflow-hidden bg-surface ${featured ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface sm:aspect-auto sm:min-h-56 sm:w-64 lg:w-72">
           <Image
             fill
-            sizes={featured ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+            sizes="(max-width: 640px) 100vw, 288px"
             src={post.cover}
             alt={`Capa do post: ${post.title}`}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
-        <div className="flex flex-1 flex-col p-5 font-geistMono">
+        <div className="flex flex-1 flex-col justify-center p-5 font-geistMono sm:p-7">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
             {post.subject}
           </p>
-          <h3 className={`mt-2 font-display font-bold leading-snug text-textPrimary ${featured ? "text-2xl md:text-4xl" : "text-xl"}`}>
+          <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-textPrimary md:text-3xl">
             {post.title}
           </h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-textSecondary">
@@ -68,10 +68,7 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("Todos");
 
-  const subjects = useMemo(
-    () => ["Todos", ...Array.from(new Set(posts.map((post) => post.subject)))],
-    [posts],
-  );
+  const subjects = ["Todos", "Tecnologia", "Curiosidades", "Pensamentos"];
 
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
@@ -84,7 +81,6 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
     });
   }, [posts, query, subject]);
 
-  const [featured, ...rest] = filtered;
 
   return (
     <div>
@@ -123,18 +119,11 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
           Nenhum post encontrado para essa busca.
         </p>
       ) : (
-        <>
-          <div className="mt-8">
-            <PostCard post={featured} featured />
-          </div>
-          {rest.length > 0 && (
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
-            </div>
-          )}
-        </>
+        <div className="mt-8 flex flex-col gap-6">
+          {filtered.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
       )}
     </div>
   );

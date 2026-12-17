@@ -22,7 +22,7 @@ export const projectExperiences: IProjectExperience[] = [
     url: "https://salgaapp.example.com",
     urlIsPlaceholder: true,
     description:
-      "O consultório digital da nutricionista: pacientes, medições e evolução, planos alimentares, agenda e financeiro da prática em um só lugar.",
+      "Um consultório digital para nutricionistas que estou construindo por conta própria: pacientes, planos alimentares, agenda e financeiro.",
     descriptionModal: "Consultório digital para nutricionistas.",
     status: "Em breve",
     skills: ["React", "TypeScript", "Node.js", "PostgreSQL", "Docker", "AWS"],
@@ -34,10 +34,10 @@ export const projectExperiences: IProjectExperience[] = [
     imageUrl: "",
     url: "https://github.com/tsundokuapp/tsundoku-api",
     description:
-      "API REST para plataforma de leitura de traduções voluntárias, com autenticação JWT, Docker e integração com AWS e Discord.",
+      "API de uma plataforma de leitura de traduções voluntárias. Nasceu do meu interesse por livros e leitura.",
     descriptionModal: "Plataforma de leitura de traduções voluntárias.",
     status: "Em andamento",
-    skills: ["Node.js", "TypeScript", "API REST", "Docker", "AWS"],
+    skills: [".NET", "TypeScript", "API REST", "Docker", "AWS"],
   },
   {
     index: 2,
@@ -46,7 +46,7 @@ export const projectExperiences: IProjectExperience[] = [
     imageUrl: "",
     url: "https://github.com/NaySoares/ocs-inventory",
     description:
-      "Sistema de inventário de ativos customizado para as necessidades da UFPA, com integrações com Discord e APIs, construção e disparo de e-mails, Docker e scripts Shell.",
+      "O inventário de máquinas que customizei para a UFPA, na época do CTIC. Ficou como registro daquela fase.",
     descriptionModal: "Inventário de ativos customizado para a UFPA.",
     status: "Concluído",
     skills: ["PHP", "Node.js", "Docker", "Linux"],

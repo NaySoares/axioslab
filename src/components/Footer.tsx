@@ -25,7 +25,7 @@ export function Footer() {
             Elienai Soares
           </span>
           <p className="font-body text-xs font-light text-stone">
-            Desenvolvedor Full Stack — Belém, PA · remoto
+            Axios Lab — caderno aberto · Belém, PA
           </p>
         </div>
         <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-5 md:gap-8">
