@@ -3,7 +3,7 @@ title: "[Exemplo] Indexação de banco de dados: o truque de desempenho que ning
 description: "Post de exemplo para mostrar o formato do blog — substitua pelo texto real. Um índice bem colocado pode valer mais que mil linhas de refatoração."
 date: "2026-01-15"
 cover: "/posts/post-01.jpg"
-subject: "Banco de Dados"
+subject: "Tecnologia"
 skills: ["PostgreSQL", "Performance", "SQL"]
 ---
 

@@ -3,7 +3,7 @@ title: "[Exemplo] Como este blog funciona: Markdown e commit"
 description: "Post de exemplo — substitua. Cada post é um arquivo Markdown no repositório; publicar é commitar."
 date: "2026-02-02"
 cover: "/posts/post-02.jpg"
-subject: "Bastidores"
+subject: "Curiosidades"
 skills: ["Next.js", "Markdown"]
 ---
 
@@ -17,7 +17,7 @@ title: "Título do post"
 description: "Resumo de uma ou duas linhas"
 date: "2026-02-02"
 cover: "/posts/minha-capa.jpg"
-subject: "Bastidores"
+subject: "Tecnologia"
 skills: ["Next.js", "Markdown"]
 ---
 ```

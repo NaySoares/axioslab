@@ -58,12 +58,15 @@ title: "Título do post"
 description: "Resumo de uma ou duas linhas, usado na listagem e no compartilhamento."
 date: "2026-01-15"
 cover: "/posts/meu-post.jpg"
-subject: "Banco de Dados"
+subject: "Tecnologia"
 skills: ["PostgreSQL", "Performance"]
 ---
 
 Texto do post em Markdown, com **negrito**, listas, tabelas e blocos de código.
 ```
+
+As categorias (`subject`) do filtro do blog são: `Tecnologia`,
+`Curiosidades` e `Pensamentos`.
 
 4. `pnpm build` para conferir e commit. A listagem, a página do post, os
    metadados de compartilhamento e o sitemap são gerados automaticamente.

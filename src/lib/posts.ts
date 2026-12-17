@@ -11,7 +11,7 @@ import path from "node:path";
  * description: "Resumo de uma ou duas linhas"
  * date: "2026-01-15"
  * cover: "/posts/minha-capa.jpg"
- * subject: "Banco de Dados"
+ * subject: "Tecnologia"  (categorias do filtro: Tecnologia, Curiosidades, Pensamentos)
  * skills: ["PostgreSQL", "Performance"]
  * ---
  * Conteúdo em Markdown...
@@ -98,7 +98,7 @@ export function getAllPosts(): IPost[] {
         description: asString(data.description),
         date: asString(data.date, "1970-01-01"),
         cover: asString(data.cover, "/posts/post-01.jpg"),
-        subject: asString(data.subject, "Blog"),
+        subject: asString(data.subject, "Tecnologia"),
         skills: asList(data.skills),
         content,
         readingMinutes: Math.max(1, Math.round(words / 200)),

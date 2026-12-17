@@ -147,7 +147,7 @@ export const professionalExperiences: IProfessionalExperience[] = [
     position: "Desenvolvedor Full Stack independente",
     isCurrent: true,
     description:
-      "Período construindo o SalgaApp por conta própria: um consultório digital para nutricionistas, do desenho à infraestrutura.",
+      "Período dedicado a construir produtos e projetos próprios, da ideia à publicação: decisões de produto, código, infraestrutura e tudo que fica entre uma coisa e outra.",
     technologies: [
       "React",
       "TypeScript",
@@ -159,9 +159,8 @@ export const professionalExperiences: IProfessionalExperience[] = [
       "Tailwind CSS",
     ],
     details: [
-      "Pacientes, medições, planos alimentares, agenda e o financeiro da prática — tudo num lugar só, feito por mim.",
-      "É onde testo, sem pressa de cliente, as decisões que depois conto no blog: assinatura, e-mails, PDFs, segurança de conta.",
-      "Link público em breve — o endereço acima ainda é fictício.",
+      "SalgaApp — consultório digital para nutricionistas, com pacientes, planos alimentares, agenda e o financeiro da prática. Link público em breve; o endereço ainda é fictício.",
+      "Cada projeto novo entra aqui como um item a mais, sem precisar reescrever o período.",
     ],
     skills: [
       "React",

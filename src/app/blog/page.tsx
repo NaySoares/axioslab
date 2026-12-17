@@ -10,11 +10,11 @@ import { getAllPosts } from "@/src/lib/posts";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Estante de leituras e textos de Elienai Soares sobre desenvolvimento, banco de dados, DevOps e bastidores dos projetos.",
+    "Estante de leituras e textos de Elienai Soares sobre tecnologia, curiosidades e pensamentos.",
   openGraph: {
     title: "Blog — Axios Lab",
     description:
-      "Estante de leituras e textos sobre desenvolvimento, banco de dados e DevOps.",
+      "Estante de leituras e textos sobre tecnologia, curiosidades e pensamentos.",
     url: "https://axioslab.com.br/blog/",
     images: [{ url: "/posts/post-01.jpg", alt: "Blog do Axios Lab" }],
   },

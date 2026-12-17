@@ -27,17 +27,17 @@ function Circles() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none hidden shrink-0 items-center justify-center lg:flex"
+      className="pointer-events-none hidden shrink-0 items-center justify-center lg:flex lg:w-[min(46vw,620px)] xl:w-[min(44vw,700px)]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
     >
       <svg
-        width="440"
-        height="440"
+        width="700"
+        height="700"
         viewBox="0 0 600 600"
         fill="none"
-        className="h-[380px] w-[380px] xl:h-[440px] xl:w-[440px]"
+        className="aspect-square h-auto w-full"
       >
         <motion.circle
           cx="300" cy="300" r="298" stroke="#E8DFD3" strokeWidth="2" fill="none"
@@ -93,24 +93,23 @@ export function HeroIntro() {
           className="max-w-130 font-body text-[16px] font-light leading-relaxed text-textSecondary md:text-[20px]"
         >
           Trabalho com software e uso este espaço para registrar o que
-          aprendo no caminho — código, livros e os projetos que construo
-          por conta própria.
+          aprendo no caminho: código, livros e os projetos que construo.
         </motion.p>
         <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
-          <LinkButton href="/blog/" text="Ir para o blog" ariaLabel="Ir para o blog" />
+          <LinkButton
+            href="/docs/elienai_soares_cv.pdf"
+            text="Baixar currículo"
+            icon="download"
+            download
+            ariaLabel="Baixar currículo de Elienai Soares em PDF"
+          />
           <LinkButton
             href="mailto:elienay.soares07@gmail.com?subject=Contato%20pelo%20site"
-            text="E-mail"
+            text="Entrar em contato"
             icon="mail"
-            ariaLabel="Enviar e-mail para Elienai Soares"
+            variant="accent"
+            ariaLabel="Entrar em contato por e-mail"
           />
-          <a
-            href="/docs/elienai_soares_cv.pdf"
-            download
-            className="font-geistMono text-sm text-textSecondary underline decoration-[#404040] underline-offset-4 transition-colors hover:text-textPrimary"
-          >
-            Currículo em PDF
-          </a>
         </motion.div>
         <motion.p
           variants={fadeUp}

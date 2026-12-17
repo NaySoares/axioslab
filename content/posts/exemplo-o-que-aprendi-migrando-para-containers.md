@@ -3,7 +3,7 @@ title: "[Exemplo] O que aprendi migrando serviços para containers"
 description: "Post de exemplo — substitua. Notas de uma migração real: de VMs para Docker e Kubernetes, e o deploy que caiu de 35 minutos para 1 minuto e meio."
 date: "2025-11-20"
 cover: "/dev/IMG_03.jpeg"
-subject: "DevOps"
+subject: "Pensamentos"
 skills: ["Docker", "Kubernetes", "CI/CD"]
 ---
 
