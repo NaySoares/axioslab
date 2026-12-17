@@ -21,7 +21,7 @@ export function EstanteCard() {
           {covers.map((book, index) => (
             <span
               key={book.id}
-              className={`relative aspect-[2/3] w-16 shrink-0 overflow-hidden rounded-t-md shadow-lg transition-transform duration-500 group-hover:-translate-y-1 sm:w-[4.5rem] ${
+              className={`relative aspect-2/3 w-16 shrink-0 overflow-hidden rounded-t-md shadow-lg transition-transform duration-500 group-hover:-translate-y-1 sm:w-18 ${
                 index % 2 ? "translate-y-2" : ""
               }`}
             >

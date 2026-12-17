@@ -37,7 +37,7 @@ export const projectExperiences: IProjectExperience[] = [
       "API de uma plataforma de leitura de traduções voluntárias. Nasceu do meu interesse por livros e leitura.",
     descriptionModal: "Plataforma de leitura de traduções voluntárias.",
     status: "Em andamento",
-    skills: ["Node.js", "TypeScript", "API REST", "Docker", "AWS"],
+    skills: [".NET", "TypeScript", "API REST", "Docker", "AWS"],
   },
   {
     index: 2,

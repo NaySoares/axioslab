@@ -11,7 +11,7 @@ export function Stars({ rating }: { rating: number }) {
       className="font-geistMono text-sm tracking-[2px] text-torii"
     >
       {"★".repeat(full)}
-      {half ? "⯨" : ""}
+      {half && "½"}
       <span className="text-[#404040]">
         {"★".repeat(5 - full - (half ? 1 : 0))}
       </span>
@@ -25,7 +25,7 @@ export function Stars({ rating }: { rating: number }) {
 export function BookCard({ book }: { book: IBook }) {
   return (
     <article className="flex h-full gap-4 rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 p-4 font-geistMono transition-colors hover:border-[#404040] sm:gap-5 sm:p-5">
-      <div className="relative aspect-[2/3] w-24 shrink-0 overflow-hidden rounded-md bg-surface sm:w-28">
+      <div className="relative aspect-2/3 w-24 shrink-0 overflow-hidden rounded-md bg-surface sm:w-40">
         <Image
           fill
           sizes="112px"

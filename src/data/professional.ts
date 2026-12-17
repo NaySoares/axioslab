@@ -160,7 +160,6 @@ export const professionalExperiences: IProfessionalExperience[] = [
     ],
     details: [
       "SalgaApp — consultório digital para nutricionistas, com pacientes, planos alimentares, agenda e o financeiro da prática. Link público em breve; o endereço ainda é fictício.",
-      "Cada projeto novo entra aqui como um item a mais, sem precisar reescrever o período.",
     ],
     skills: [
       "React",
