@@ -28,6 +28,7 @@ export default function BlogPage() {
     date: post.date,
     cover: post.cover,
     subject: post.subject,
+    tags: post.tags,
     skills: post.skills,
     readingMinutes: post.readingMinutes,
   }));

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#101312"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#e85d04"/>
+  <text x="80" y="150" font-family="IBM Plex Mono, monospace" font-size="30" letter-spacing="6" fill="#a9b3ac">TECNOLOGIA · INDÚSTRIA · BRASIL</text>
+  <text x="80" y="300" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#f4f5f3">Kindle: a tela que</text>
+  <text x="80" y="410" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#f4f5f3"><tspan font-style="italic" fill="#e85d04">ninguém</tspan> consegue</text>
+  <text x="80" y="520" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#f4f5f3">copiar</text>
+  <g fill="#f4f5f3">
+    <circle cx="90" cy="640" r="14"/><circle cx="140" cy="640" r="14" fill="#2a2f2c"/><circle cx="190" cy="640" r="14"/><circle cx="240" cy="640" r="14" fill="#2a2f2c"/><circle cx="290" cy="640" r="14"/><circle cx="340" cy="640" r="14" fill="#2a2f2c"/><circle cx="390" cy="640" r="14"/><circle cx="440" cy="640" r="14" fill="#2a2f2c"/>
+  </g>
+</svg>
