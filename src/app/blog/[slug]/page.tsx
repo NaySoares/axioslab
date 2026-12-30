@@ -5,13 +5,17 @@ import { notFound } from "next/navigation";
 import { BackgroundGrid } from "@/src/components/BackgroundGrid";
 import { Footer } from "@/src/components/Footer";
 import MarkdownReader from "@/src/components/Reader/MarkdownReader";
-import { getAllPosts, getPostBySlug } from "@/src/lib/posts";
+import { getAllPosts, getPostBySlug, standalonePostSlugs } from "@/src/lib/posts";
 import { formatFullDate } from "@/src/utils/date";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+  // Posts-exceção (standalonePostSlugs) são HTML literal em public/blog/<slug>/;
+  // a rota dinâmica não gera página para eles.
+  return getAllPosts()
+    .filter((post) => !standalonePostSlugs.has(post.slug))
+    .map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({

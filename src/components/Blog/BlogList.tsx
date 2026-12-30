@@ -34,7 +34,7 @@ function PostCard({ post }: { post: PostSummary }) {
         </div>
         <div className="flex flex-1 flex-col justify-center p-5 font-geistMono sm:p-7">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
-            {post.subject}
+            {post.tags.length > 0 ? post.tags.join(" · ") : post.subject}
           </p>
           <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-textPrimary md:text-3xl">
             {post.title}
@@ -68,13 +68,14 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("Todos");
 
-  const subjects = ["Todos", "Tecnologia", "Curiosidades", "Pensamentos"];
+  const subjects = ["Todos", "Tecnologia", "Indústria", "Brasil", "Curiosidades", "Pensamentos"];
 
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
     return posts.filter((post) => {
-      const matchesSubject = subject === "Todos" || post.subject === subject;
-      const haystack = [post.title, post.description, post.subject, ...post.skills]
+      const matchesSubject =
+        subject === "Todos" || post.subject === subject || post.tags.includes(subject);
+      const haystack = [post.title, post.description, post.subject, ...post.tags, ...post.skills]
         .join(" ")
         .toLocaleLowerCase("pt-BR");
       return matchesSubject && (!term || haystack.includes(term));

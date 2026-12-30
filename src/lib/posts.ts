@@ -12,7 +12,9 @@ import path from "node:path";
  * date: "2026-01-15"
  * cover: "/posts/minha-capa.jpg"
  * subject: "Tecnologia"  (categorias do filtro: Tecnologia, Curiosidades, Pensamentos)
+ * tags: ["Tecnologia", "Indústria", "Brasil"]  (opcional; cada tag também entra no filtro)
  * skills: ["PostgreSQL", "Performance"]
+ * readingMinutes: "14"  (opcional; sem ele, o tempo é estimado pelo tamanho do texto)
  * ---
  * Conteúdo em Markdown...
  *
@@ -26,6 +28,8 @@ export interface IPost {
   date: string;
   cover: string;
   subject: string;
+  /** Tags de filtro do post; o filtro da listagem encontra o post por qualquer uma. */
+  tags: string[];
   skills: string[];
   content: string;
   readingMinutes: number;
@@ -35,6 +39,17 @@ const postsDir = path.join(process.cwd(), "content", "posts");
 
 /** Slugs que são rotas próprias do blog, não posts (ex.: a página da Estante). */
 const reservedSlugs = new Set(["estante"]);
+
+/**
+ * Posts-exceção: aparecem na listagem como os outros (o .md alimenta título,
+ * capa, data e tags), mas a página do post é um HTML literal e autocontido em
+ * public/blog/<slug>/index.html, fora do layout padrão de post. A rota
+ * dinâmica /blog/[slug] não gera página para esses slugs, para não concorrer
+ * com o arquivo estático no mesmo caminho.
+ */
+export const standalonePostSlugs = new Set([
+  "kindle-a-tela-que-ninguem-consegue-copiar",
+]);
 
 type FrontmatterValue = string | string[];
 
@@ -92,6 +107,7 @@ export function getAllPosts(): IPost[] {
       const raw = fs.readFileSync(path.join(postsDir, file), "utf8");
       const { data, content } = parseFrontmatter(raw);
       const words = content.trim().split(/\s+/).filter(Boolean).length;
+      const declaredMinutes = Number(asString(data.readingMinutes));
       return {
         slug,
         title: asString(data.title, slug),
@@ -99,9 +115,13 @@ export function getAllPosts(): IPost[] {
         date: asString(data.date, "1970-01-01"),
         cover: asString(data.cover, "/posts/post-01.jpg"),
         subject: asString(data.subject, "Tecnologia"),
+        tags: asList(data.tags),
         skills: asList(data.skills),
         content,
-        readingMinutes: Math.max(1, Math.round(words / 200)),
+        readingMinutes:
+          declaredMinutes > 0
+            ? declaredMinutes
+            : Math.max(1, Math.round(words / 200)),
       } satisfies IPost;
     })
     .sort((a, b) => b.date.localeCompare(a.date));
