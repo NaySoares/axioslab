@@ -13,9 +13,17 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   // Posts-exceção (standalonePostSlugs) são HTML literal em public/blog/<slug>/;
   // a rota dinâmica não gera página para eles.
-  return getAllPosts()
+  const params = getAllPosts()
     .filter((post) => !standalonePostSlugs.has(post.slug))
     .map((post) => ({ slug: post.slug }));
+
+  // Com output: "export", o Next exige ao menos um parâmetro: lista vazia
+  // (todos os posts standalone, como agora) falha o build com
+  // 'Page "/blog/[slug]" is missing "generateStaticParams()"'. O placeholder
+  // abaixo só existe para satisfazer o export nesse caso; ele não é um post,
+  // então a página responde notFound() e nada entra na listagem. Assim que
+  // houver um post comum, o placeholder sai sozinho.
+  return params.length > 0 ? params : [{ slug: "__placeholder__" }];
 }
 
 export async function generateMetadata({

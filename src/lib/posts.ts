@@ -49,6 +49,7 @@ const reservedSlugs = new Set(["estante"]);
  */
 export const standalonePostSlugs = new Set([
   "kindle-a-tela-que-ninguem-consegue-copiar",
+  "curiosidades-dev-01",
 ]);
 
 type FrontmatterValue = string | string[];

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Por que arquivos JSON não aceitam comentários?</title>
+<meta name="description" content="JSON já aceitou comentários mas foram removidos de propósito pelo criador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111312; --muted:#5b625e; --line:#dfe3df; --soft:#f2f4f1;
+  --accent:#B22235; --accent-ink:#8f1b2b; --teal:#0e7c7b; --teal-soft:#e3f0ee;
+  --dark:#101312; --dark-ink:#f4f5f3; --dark-muted:#a9b3ac; --card:#ffffff;
+  --shadow:0 18px 45px rgba(16,19,18,.10); --radius:18px;
+  --serif:"IBM Plex Serif",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e100f;--ink:#eef1ee;--muted:#a7b0a9;--line:#2a2f2c;--soft:#171a18;--accent:#d93a52;--accent-ink:#f08a9b;--teal:#3ec6c2;--teal-soft:#14302e;--card:#151816;--shadow:0 18px 45px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent-ink);text-underline-offset:3px}
+button,input,select,summary{min-height:40px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+#progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:var(--accent);z-index:60}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.prose{width:min(720px,100% - 40px);margin-inline:auto}
+.prose p{margin:0 0 1.1em}
+.lede{font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.45}
+.drop::first-letter{font-family:var(--serif);font-weight:700;font-size:3.4em;float:left;line-height:.82;padding:.06em .12em 0 0;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:.55em}
+h3{font-size:1.45rem;margin:1.6em 0 .5em}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin:0 0 14px}
+section{padding:72px 0 10px;scroll-margin-top:64px}
+.small{font-size:.9rem;color:var(--muted)}
+sup a{text-decoration:none;font-family:var(--mono);font-size:.72em;padding:6px 2px}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.08em .35em;overflow-wrap:anywhere}
+.hero{padding:44px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7.5vw,5.6rem);font-weight:700}
+.hero h1 em{color:var(--accent);font-style:italic}
+.standfirst{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.5;color:var(--muted);margin:26px 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--mono);font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.hero figure{margin:0}
+.hero .illus{border-radius:var(--radius);box-shadow:var(--shadow);background:var(--soft);padding:18px}
+.hero svg{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.45}
+.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:56px}
+.toc-inner{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a.read{border-color:var(--accent);color:var(--accent-ink)}
+.pull{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.25;font-weight:600;margin:48px auto;width:min(860px,100% - 40px);text-align:center}
+.pull span{color:var(--accent)}
+.callout{background:var(--teal-soft);border-radius:var(--radius);padding:26px 28px;margin:34px 0}
+.callout p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.5}
+.codeblock{background:var(--dark);color:var(--dark-ink);border-radius:var(--radius);padding:22px 24px;overflow-x:auto;margin:28px 0}
+.codeblock pre{margin:0;font-family:var(--mono);font-size:.92rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.codeblock .k{color:#f08a9b}.codeblock .s{color:#7fd1cc}.codeblock .n{color:#ffd166}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0;list-style:none;padding:0}
+.alts li{background:var(--soft);border-radius:var(--radius);padding:22px;line-height:1.6}
+.alts strong{font-family:var(--serif);font-size:1.25rem;display:block;margin-bottom:6px}
+.lab{background:var(--dark);color:var(--dark-ink);border-radius:26px;padding:clamp(22px,4vw,42px);margin:42px auto;width:min(980px,100% - 40px)}
+.lab h3{margin-top:0;color:var(--dark-ink);font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.lab .small{color:var(--dark-muted)}
+.lab .kicker{color:#f08a9b}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.lab .btn{background:transparent;color:var(--dark-ink);border-color:#3a403c}
+.lab .btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.lab label{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dark-muted);display:block;margin-bottom:8px}
+#lab-input{width:100%;min-height:230px;resize:vertical;background:#171a18;color:var(--dark-ink);border:1.5px solid #3a403c;border-radius:14px;padding:16px;font-family:var(--mono);font-size:.9rem;line-height:1.6}
+#lab-input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.parser-out{display:grid;gap:16px}
+.out-card{background:#171a18;border:1.5px solid #3a403c;border-radius:14px;padding:16px}
+.out-card h4{margin:0 0 8px;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.out-card.strict h4{color:#f08a9b}.out-card.tolerant h4{color:#7fd1cc}
+.out-card pre{margin:0;font-family:var(--mono);font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dark-ink)}
+.gloss{background:none;border:0;padding:0;margin:0;min-height:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--accent) 1.5px;text-underline-offset:3px;border-radius:2px}
+#popup{position:fixed;z-index:80;max-width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1.5px solid var(--accent);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;font-size:.92rem;line-height:1.5;pointer-events:none;visibility:hidden}
+#popup.show{visibility:visible}
+#popup-title{display:block;font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:5px}
+.closing{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.45;border-top:2px solid var(--ink);padding-top:28px;margin-top:48px}
+.sources{font-size:.92rem;color:var(--muted)}
+.sources li{margin-bottom:10px;overflow-wrap:anywhere}
+footer{border-top:2px solid var(--ink);margin-top:80px;padding:36px 0 60px}
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:820px){
+  .toc-inner{flex-wrap:wrap;overflow-x:visible}
+  .toc a{font-size:.82rem;padding:8px 11px}
+  body{font-size:16.5px}
+  .hero-grid,.lab-grid{grid-template-columns:1fr}
+  .alts{grid-template-columns:1fr}
+  section{padding-top:54px}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero wrap">
+  <p class="kicker">Curiosidades · Tecnologia</p>
+  <div class="hero-grid">
+    <div>
+      <h1>Por que arquivos JSON não aceitam <em>comentários?</em></h1>
+      <p class="standfirst">JSON já aceitou comentários mas foram removidos de propósito pelo criador.</p>
+      <div class="meta">
+        <span>Leitura de ~5 min</span>
+      </div>
+    </div>
+    <figure>
+      <div class="illus">
+      <svg viewBox="0 0 560 440" role="img" aria-labelledby="illus-title illus-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="illus-title">Formulário de reembolso com o campo de observações cancelado, ao lado de um arquivo JSON com o comentário riscado</title>
+        <desc id="illus-desc">À esquerda, um formulário de papel com linhas de campos e o campo de observações riscado com um X laranja. À direita, uma janela de código escura com um objeto JSON e uma linha de comentário riscada, marcada como erro de sintaxe.</desc>
+        <!-- formulário -->
+        <g>
+          <rect x="18" y="30" width="240" height="380" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+          <text x="42" y="72" font-family="IBM Plex Mono,monospace" font-size="15" letter-spacing="2" fill="var(--muted)">REEMBOLSO</text>
+          <line x1="42" y1="88" x2="234" y2="88" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="42" y="122" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="var(--muted)">Nome</text>
+          <rect x="42" y="132" width="192" height="26" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+          <text x="42" y="188" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="var(--muted)">Valor</text>
+          <rect x="42" y="198" width="120" height="26" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+          <text x="42" y="254" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="var(--muted)">Observações</text>
+          <rect x="42" y="264" width="192" height="86" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+          <line x1="58" y1="292" x2="218" y2="292" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>
+          <line x1="58" y1="316" x2="190" y2="316" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>
+          <line x1="42" y1="264" x2="234" y2="350" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="234" y1="264" x2="42" y2="350" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+          <text x="42" y="388" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--accent-ink)">campo cancelado</text>
+        </g>
+        <!-- arquivo JSON -->
+        <g>
+          <rect x="290" y="30" width="252" height="380" rx="14" fill="#101312"/>
+          <circle cx="316" cy="56" r="6" fill="#B22235"/><circle cx="338" cy="56" r="6" fill="#0e7c7b"/><circle cx="360" cy="56" r="6" fill="#a9b3ac"/>
+          <text x="386" y="61" font-family="IBM Plex Mono,monospace" font-size="14" fill="#a9b3ac">config.json</text>
+          <line x1="290" y1="78" x2="542" y2="78" stroke="#2a2f2c" stroke-width="2"/>
+          <g font-family="IBM Plex Mono,monospace" font-size="16">
+            <text x="316" y="122" fill="#f4f5f3">{</text>
+            <text x="316" y="162" fill="#a9b3ac">// timeout maior</text>
+            <text x="316" y="190" fill="#a9b3ac">// depois da queda</text>
+            <text x="316" y="238" fill="#f08a9b">  "timeout"<tspan fill="#f4f5f3">: </tspan><tspan fill="#ffd166">30</tspan></text>
+            <text x="316" y="278" fill="#f4f5f3">}</text>
+          </g>
+          <line x1="310" y1="152" x2="520" y2="152" stroke="#B22235" stroke-width="5" stroke-linecap="round"/>
+          <line x1="310" y1="180" x2="520" y2="180" stroke="#B22235" stroke-width="5" stroke-linecap="round"/>
+          <rect x="316" y="312" width="200" height="58" rx="10" fill="none" stroke="#B22235" stroke-width="2"/>
+          <text x="332" y="338" font-family="IBM Plex Mono,monospace" font-size="14" fill="#f08a9b">SyntaxError</text>
+          <text x="332" y="360" font-family="IBM Plex Mono,monospace" font-size="13" fill="#a9b3ac">unexpected token /</text>
+        </g>
+      </svg>
+      </div>
+      <figcaption>Ilustração da analogia do texto.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Índice do artigo">
+  <div class="wrap toc-inner">
+    <a href="#removido">Já teve comentário</a><a href="#especificacao">A especificação</a><a href="#truque">O truque da chave</a>
+    <a href="#alternativas">As alternativas</a><a href="#para-que-serve">Para que serve</a><a href="#fontes">Fontes</a>
+  </div>
+</nav>
+
+<main>
+<section id="removido">
+  <div class="prose">
+    <p class="lede drop">Quem já tentou escrever um comentário num arquivo JSON conhece a cena: você coloca um <code>//</code> inocente explicando por que aquele valor é 30 e não 10, salva, e o programa responde com um erro de sintaxe. Essa decisão, de não permitir comentários nem sempre existiu.</p>
+    <p class="kicker" style="margin-top:56px">1 · A remoção</p>
+    <h2>Já teve comentário, e foi removido</h2>
+    <p>No começo, o JSON aceitava comentários <code>//</code> e <code>/* */</code>, herdados do JavaScript, de onde ele nasceu. Depois, Douglas Crockford, o criador do JSON, percebeu que algumas pessoas começaram a esconder instruções de análise dentro dos comentários: regras que só um programa específico entendia e que mudavam o jeito de interpretar os dados.</p>
+    <p>O problema é fácil de enxergar. Se um comentário pode carregar uma instrução, o mesmo arquivo passa a significar coisas diferentes dependendo de quem lê: um programa segue a instrução escondida, outro ignora, e os dois estão "certos". Para um formato cuja razão de existir é fazer sistemas diferentes concordarem sobre os mesmos dados isso é um problema.</p>
+    <p>A solução dele foi cortar o mal pela raiz: eliminou os comentários da definição. Anos depois, ele resumiu o motivo numa frase que virou a citação oficial do assunto: removeu os comentários porque viu gente usando-os para guardar diretivas de análise, uma prática que teria destruído a <button type="button" class="gloss" data-term="interoperabilidade">interoperabilidade</button>.<sup><a href="#fontes">[2]</a></sup></p>
+  </div>
+  <p class="pull reveal">É como se alguém escrevesse às escondidas regras de aprovação no campo de observações de um formulário de reembolso, e o criador, no fim, acabasse <span>cancelando o campo de observações</span>.</p>
+  <div class="prose">
+    <p>Desde então, os programadores que só queriam escrever umas poucas linhas de observações também acabaram pagando o pato.</p>
+    <div class="callout reveal">
+      <p>Se você é só um curioso sobre o erro em comentários no JSON, esse post ja terminou. Mas caso queira saber um pouco mais…</p>
+    </div>
+  </div>
+</section>
+
+<section id="especificacao">
+  <div class="prose">
+    <p class="kicker">2 · A regra de hoje</p>
+    <h2>O que a especificação diz hoje</h2>
+    <p>Hoje, o JSON é definido por dois documentos que dizem a mesma coisa: a RFC 8259 e a ECMA-404.<sup><a href="#fontes">[1]</a></sup> Nenhum dos dois tem sintaxe de comentário. Não é que exista uma regra escrita "comentários são proibidos", é um pouco mais que isso: a gramática simplesmente não tem onde um comentário caiba. Entre um <button type="button" class="gloss" data-term="token">token</button> e outro, só são permitidos quatro caracteres de espaço em branco: espaço, tabulação, quebra de linha e retorno de carro. A barra não é nenhum deles, então o <button type="button" class="gloss" data-term="parser">parser</button> rigoroso rejeita o arquivo no primeiro <code>/</code> que encontra.</p>
+    <p>Tem um detalhe que explica muita confusão, a seção 9 da RFC diz que um parser <em>pode</em> aceitar formas que não são JSON, como extensão.<sup><a href="#fontes">[1]</a></sup> É por isso que algumas ferramentas leem comentários sem reclamar e outras quebram, as duas estão dentro da especificação. Quem escreve o arquivo, porém, não tem garantia nenhuma. Se o próximo programa da fila for rigoroso, o arquivo com comentário para de funcionar.</p>
+    <p>O próprio Crockford tinha uma resposta para quem queria comentar arquivo de configuração: comente à vontade, mas remova os comentários antes de entregar o arquivo ao parser. Na época, ele sugeria passar o arquivo pelo <button type="button" class="gloss" data-term="jsmin">JSMin</button>.<sup><a href="#fontes">[2]</a></sup> O comentário fica no arquivo que a pessoa edita mas nunca ia junto com o dado.</p>
+  </div>
+
+  <div class="lab reveal" id="laboratorio">
+    <p class="kicker">Laboratório</p>
+    <h3>O mesmo arquivo, dois parsers</h3>
+    <p class="small">Edite o arquivo à esquerda. O parser rigoroso segue a gramática da RFC 8259 e para no primeiro <code style="background:#171a18;border-color:#3a403c;color:#f4f5f3">/</code> de comentário; o tolerante aceita a extensão, remove os comentários — respeitando <code style="background:#171a18;border-color:#3a403c;color:#f4f5f3">//</code> dentro de strings, como numa URL — e mostra o dado limpo.</p>
+    <div class="btnrow" role="group" aria-label="Exemplos para o laboratório">
+      <button type="button" class="btn" data-preset="comentario" aria-pressed="true">Com comentário</button>
+      <button type="button" class="btn" data-preset="url" aria-pressed="false">URL com // na string</button>
+      <button type="button" class="btn" data-preset="valido" aria-pressed="false">JSON válido</button>
+    </div>
+    <div class="lab-grid">
+      <div>
+        <label for="lab-input">config.json</label>
+        <textarea id="lab-input" spellcheck="false" aria-describedby="lab-note">{
+  // timeout em segundos, aumentado
+  // depois da queda de março
+  "timeout": 30,
+  "url": "https://exemplo.com/api"
+}</textarea>
+        <p class="small" id="lab-note">O resultado atualiza enquanto você digita.</p>
+      </div>
+      <div class="parser-out" aria-live="polite">
+        <div class="out-card strict">
+          <h4>Parser rigoroso · RFC 8259</h4>
+          <pre id="out-strict"></pre>
+        </div>
+        <div class="out-card tolerant">
+          <h4>Parser tolerante · com extensão</h4>
+          <pre id="out-tolerant"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="truque">
+  <div class="prose">
+    <p class="kicker">3 · A improvisação</p>
+    <h2>O truque da chave "_comment"</h2>
+    <p>Sem comentário de verdade, muita gente improvisa:</p>
+    <div class="codeblock reveal"><pre>{
+  <span class="k">"_comment"</span>: <span class="s">"timeout em segundos, aumentado depois da queda de março"</span>,
+  <span class="k">"timeout"</span>: <span class="n">30</span>
+}</pre></div>
+    <p>Funciona, no sentido de que o arquivo continua sendo JSON válido. Mas o truque tem custo, aquilo deixou de ser comentário e virou dado. A chave viaja junto quando o arquivo é enviado para outro sistema, aparece quando alguém lê o objeto no programa e pode até fazer a validação falhar, se houver um <button type="button" class="gloss" data-term="schema">schema</button> dizendo quais chaves são permitidas. É uma anotação disfarçada de informação, exatamente o tipo de mistura que a remoção dos comentários queria evitar, só que agora visível.</p>
+  </div>
+</section>
+
+<section id="alternativas">
+  <div class="prose">
+    <p class="kicker">4 · As saídas</p>
+    <h2>As alternativas que existem de verdade</h2>
+    <p>A necessidade de comentar não desapareceu, então o ecossistema criou saídas:</p>
+    <ul class="alts">
+      <li class="reveal"><strong>JSONC</strong>é o "JSON com comentários" do VS Code: aceita <code>//</code>, <code>/* */</code> e, dependendo da ferramenta, vírgula sobrando no fim. É o formato real de arquivos como <code>settings.json</code> e <code>tsconfig.json</code>, que têm extensão <code>.json</code> mas não são JSON rigoroso. O <code>package.json</code>, por outro lado, continua sendo JSON de verdade, e o comentário lá quebra.</li>
+      <li class="reveal"><strong>JSON5</strong>além de comentários, aceita vírgula no fim, chave sem aspas, aspas simples e outras facilidades herdadas do JavaScript. Todo JSON válido é JSON5 válido, mas o contrário precisa de um parser próprio.<sup><a href="#fontes">[3]</a></sup><sup><a href="#fontes">[4]</a></sup></li>
+      <li class="reveal"><strong>Hjson</strong>relaxa ainda mais a sintaxe pensando em quem edita na mão, comentários com <code>#</code>, <code>//</code> ou <code>/* */</code>, vírgulas opcionais, textos sem aspas. A proposta dele é ser a camada que a pessoa edita, convertida para JSON quando a máquina vai ler.<sup><a href="#fontes">[5]</a></sup></li>
+      <li class="reveal"><strong>YAML e TOML</strong>nem tentam ser JSON, nasceram como formato de configuração e têm comentário com <code>#</code> desde a especificação. Se o arquivo é configuração editada por gente e você pode escolher o formato, eles resolvem o problema na origem.<sup><a href="#fontes">[6]</a></sup><sup><a href="#fontes">[7]</a></sup></li>
+    </ul>
+    <p>Nenhuma dessas alternativas substitui o JSON na troca de dados entre sistemas. Elas existem para o outro trabalho, o arquivo que uma pessoa abre, lê e edita.</p>
+  </div>
+</section>
+
+<section id="para-que-serve">
+  <div class="prose">
+    <p class="kicker">5 · O fundo da questão</p>
+    <h2>No fundo, é uma questão de para que serve</h2>
+    <p>A falta de comentários só incomoda num cenário específico: arquivo de configuração mantido por gente, onde o "porquê" de cada valor importa tanto quanto o valor. Na troca de dados entre sistemas — uma API respondendo outra, um serviço mandando informação para o próximo — ninguém sente falta de comentário, porque ninguém lê aquilo, quem gera é um programa, quem consome é outro.</p>
+    <p class="closing">O JSON foi desenhado para o segundo caso. A decisão do Crockford foi proteger esse caso, mesmo ao custo de irritar quem usa o formato para o primeiro. Dá para discordar do preço, mas é difícil dizer que ele não sabia o que estava fazendo. Trinta anos depois, qualquer programa em qualquer linguagem lê o mesmo JSON do mesmo jeito. O campo de observações continua cancelado e o formulário, pelo menos, ninguém consegue adulterar.</p>
+  </div>
+</section>
+
+<section id="fontes">
+  <div class="prose sources">
+    <p class="kicker">Fontes</p>
+    <h2 style="font-size:2rem">De onde veio</h2>
+    <ol>
+      <li>RFC 8259 — The JavaScript Object Notation (JSON) Data Interchange Format: <a href="https://greenbytes.de/tech/specs/rfc8259.html">greenbytes.de/tech/specs/rfc8259.html</a></li>
+      <li>A explicação do Crockford, reproduzida na documentação da biblioteca JSON for Modern C++: <a href="https://json.nlohmann.me/features/comments/">json.nlohmann.me/features/comments</a></li>
+      <li>JSON5 — comentários em JSON e as opções que funcionam: <a href="https://json5.dev/comments-in-json/">json5.dev/comments-in-json</a></li>
+      <li>Especificação do JSON5: <a href="https://json5.dev/spec/">json5.dev/spec</a></li>
+      <li>Hjson, a interface humana para JSON: <a href="https://hjson.github.io/">hjson.github.io</a></li>
+      <li>Especificação do TOML (comentários com <code>#</code>): <a href="https://toml.io/en/v1.0.0-rc.1">toml.io/en/v1.0.0-rc.1</a></li>
+      <li>Especificação do YAML 1.1 (comentário com <code>#</code>): <a href="https://yaml.org/spec/1.1/current.html">yaml.org/spec/1.1/current.html</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="small">Artigo interativo · Ilustração desenhada para esta página · O laboratório é um modelo didático simplificado dos dois comportamentos de parser.</p>
+  </div>
+</footer>
+
+<div id="popup" role="tooltip" aria-hidden="true"><span id="popup-title"></span><span id="popup-body"></span></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* reading progress */
+  var bar = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* reveal */
+  if (reduced || !("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, {threshold:.18});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }
+
+  /* table of contents: highlight follows the current reading position,
+     so scrolling back up unmarks the topics below it again */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  function markRead(){
+    tocLinks.forEach(function(a){
+      var sec = document.querySelector(a.getAttribute("href"));
+      var passed = !!sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.45;
+      a.classList.toggle("read", passed);
+    });
+  }
+  window.addEventListener("scroll", markRead, {passive:true});
+  window.addEventListener("resize", markRead);
+  markRead();
+
+  /* ---- Laboratório: o mesmo arquivo, dois parsers ---- */
+  /* Finds the first comment start outside a string, or -1. */
+  function firstComment(src){
+    var inStr = false;
+    for (var i = 0; i < src.length; i++){
+      var c = src[i];
+      if (inStr){
+        if (c === "\\") i++;
+        else if (c === '"') inStr = false;
+      } else if (c === '"') inStr = true;
+      else if (c === "/" && (src[i+1] === "/" || src[i+1] === "*")) return i;
+    }
+    return -1;
+  }
+  /* Removes line and block comments outside strings, blanking them out
+     (newlines kept) so positions in the cleaned text still line up. */
+  function stripComments(src){
+    var out = "", inStr = false;
+    for (var i = 0; i < src.length; i++){
+      var c = src[i], n = src[i+1];
+      if (inStr){
+        out += c;
+        if (c === "\\" && i + 1 < src.length){ out += src[++i]; }
+        else if (c === '"') inStr = false;
+      } else if (c === '"'){ inStr = true; out += c; }
+      else if (c === "/" && n === "/"){
+        while (i < src.length && src[i] !== "\n"){ out += " "; i++; }
+        if (i < src.length) out += "\n";
+      } else if (c === "/" && n === "*"){
+        out += "  "; i += 2;
+        while (i < src.length && !(src[i] === "*" && src[i+1] === "/")){
+          out += src[i] === "\n" ? "\n" : " "; i++;
+        }
+        if (i < src.length){ out += "  "; i++; }
+      } else out += c;
+    }
+    return out;
+  }
+  function lineCol(src, idx){
+    var before = src.slice(0, idx), lines = before.split("\n");
+    return { line: lines.length, col: lines[lines.length - 1].length + 1,
+             text: src.split("\n")[lines.length - 1] || "" };
+  }
+  var input = document.getElementById("lab-input"),
+      outStrict = document.getElementById("out-strict"),
+      outTolerant = document.getElementById("out-tolerant");
+  function runLab(){
+    var src = input.value;
+    var idx = firstComment(src);
+    if (idx >= 0){
+      var p = lineCol(src, idx);
+      outStrict.textContent =
+        "✕ Rejeitado.\n" +
+        "Erro de sintaxe na linha " + p.line + ", coluna " + p.col + ":\n\n" +
+        p.text + "\n" + new Array(p.col).join(" ") + "^\n\n" +
+        "A barra não é espaço em branco nem faz parte de nenhum token — a gramática não tem onde o comentário caiba.";
+    } else {
+      try {
+        JSON.parse(src);
+        outStrict.textContent = "✓ Aceito.\n\nNenhum comentário fora de string: o arquivo é JSON válido e o parser rigoroso lê sem reclamar.";
+      } catch (err) {
+        outStrict.textContent = "✕ Rejeitado.\n\n" + err.message;
+      }
+    }
+    try {
+      var data = JSON.parse(stripComments(src));
+      outTolerant.textContent = "✓ Aceito, comentários removidos.\n\n" + JSON.stringify(data, null, 2);
+    } catch (err2) {
+      outTolerant.textContent = "✕ Nem removendo os comentários o arquivo fecha.\n\n" + err2.message;
+    }
+  }
+  var PRESETS = {
+    comentario: '{\n  // timeout em segundos, aumentado\n  // depois da queda de março\n  "timeout": 30,\n  "url": "https://exemplo.com/api"\n}',
+    url: '{\n  "timeout": 30,\n  "url": "https://exemplo.com/api",\n  "nota": "o // aqui dentro é texto, não comentário"\n}',
+    valido: '{\n  "timeout": 30,\n  "url": "https://exemplo.com/api"\n}'
+  };
+  document.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-preset]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      input.value = PRESETS[btn.dataset.preset];
+      runLab();
+    });
+  });
+  input.addEventListener("input", function(){
+    document.querySelectorAll("[data-preset]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    runLab();
+  });
+  runLab();
+
+  /* pop-ups: dictionary terms and source markers */
+  var TERMS = {
+    interoperabilidade: ["Interoperabilidade", "Sistemas diferentes lendo o mesmo arquivo e entendendo exatamente a mesma coisa. É a promessa central do JSON."],
+    token: ["Token", "Cada peça mínima da gramática: uma chave, um número, uma chave de abertura. Entre um token e outro, só espaço em branco."],
+    parser: ["Parser", "O programa (ou parte dele) que lê o texto do arquivo e o transforma em dado que o resto do sistema usa."],
+    jsmin: ["JSMin", "Ferramenta do próprio Crockford que removia comentários e espaços de arquivos JavaScript — a sugestão dele para limpar o arquivo antes do parser."],
+    schema: ["Schema", "Um contrato que diz quais chaves um objeto pode ter e de que tipo. Chave extra, como “_comment”, pode reprovar na validação."]
+  };
+  var sourceItems = document.querySelectorAll("#fontes ol li");
+  var popup = document.getElementById("popup"),
+      popupTitle = document.getElementById("popup-title"),
+      popupBody = document.getElementById("popup-body"),
+      openAnchor = null, openedAt = 0,
+      noHover = window.matchMedia("(hover: none)").matches;
+  function showPopup(anchor, title, body){
+    if(openAnchor && openAnchor !== anchor) openAnchor.removeAttribute("aria-describedby");
+    openAnchor = anchor; openedAt = Date.now();
+    popupTitle.textContent = title;
+    popupBody.textContent = body;
+    popup.classList.add("show");
+    popup.setAttribute("aria-hidden", "false");
+    anchor.setAttribute("aria-describedby", "popup");
+    var r = anchor.getBoundingClientRect(),
+        pw = popup.offsetWidth, ph = popup.offsetHeight,
+        left = Math.max(12, Math.min(r.left + r.width / 2 - pw / 2, window.innerWidth - pw - 12)),
+        top = r.top - ph - 10,
+        toc = document.querySelector(".toc"),
+        minTop = toc ? Math.max(12, toc.getBoundingClientRect().bottom + 8) : 12;
+    if(top < minTop) top = r.bottom + 10;
+    if(top + ph > window.innerHeight - 12) top = Math.max(minTop, window.innerHeight - ph - 12);
+    popup.style.left = left + "px";
+    popup.style.top = top + "px";
+  }
+  function hidePopup(){
+    if(openAnchor) openAnchor.removeAttribute("aria-describedby");
+    openAnchor = null;
+    popup.classList.remove("show");
+    popup.setAttribute("aria-hidden", "true");
+  }
+  function bindPopup(el, title, body){
+    el.addEventListener("mouseenter", function(){ showPopup(el, title, body); });
+    el.addEventListener("mouseleave", hidePopup);
+    el.addEventListener("focus", function(){ showPopup(el, title, body); });
+    el.addEventListener("blur", hidePopup);
+  }
+  document.querySelectorAll(".gloss").forEach(function(el){
+    var t = TERMS[el.dataset.term];
+    if(!t) return;
+    bindPopup(el, t[0], t[1]);
+    el.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      if(noHover && openAnchor === el && Date.now() - openedAt > 450) hidePopup();
+      else showPopup(el, t[0], t[1]);
+    });
+  });
+  document.querySelectorAll('sup a[href="#fontes"]').forEach(function(el){
+    var m = el.textContent.match(/\[(\d+)\]/);
+    if(!m) return;
+    var item = sourceItems[parseInt(m[1], 10) - 1];
+    if(!item) return;
+    var body = item.textContent.replace(/\s+/g, " ").trim();
+    bindPopup(el, "Fonte [" + m[1] + "]", body);
+    el.addEventListener("click", function(ev){
+      if(noHover && (openAnchor !== el || Date.now() - openedAt < 450)){
+        ev.preventDefault(); ev.stopPropagation();
+        showPopup(el, "Fonte [" + m[1] + "]", body);
+        openedAt = Date.now() - 1000;
+      } else {
+        hidePopup();
+      }
+    });
+  });
+  document.addEventListener("click", function(ev){
+    if(openAnchor && ev.target !== openAnchor && !openAnchor.contains(ev.target)) hidePopup();
+  });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape") hidePopup();
+  });
+  window.addEventListener("scroll", hidePopup, {passive:true});
+  window.addEventListener("resize", hidePopup);
+})();
+</script>
+</body>
+</html>
