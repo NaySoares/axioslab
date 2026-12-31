@@ -1,6 +1,6 @@
 export function MarkSubtitle({
   children,
-  color = "bg-torii",
+  color = "bg-accent",
 }: {
   children: React.ReactNode;
   color?: string;
@@ -8,7 +8,7 @@ export function MarkSubtitle({
   return (
     <div className="flex items-center gap-4">
       <div className={`h-px w-8 shrink-0 ${color}`} aria-hidden="true" />
-      <span className="font-geistMono text-xs font-medium uppercase tracking-[3px] text-textSecondary">
+      <span className="font-mono text-xs font-medium uppercase tracking-[3px] text-textSecondary">
         {children}
       </span>
     </div>

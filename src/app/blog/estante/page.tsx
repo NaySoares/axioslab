@@ -26,7 +26,7 @@ export default function EstantePage() {
         <Reveal>
           <Link
             href="/blog/"
-            className="font-geistMono text-sm text-textSecondary transition-colors hover:text-textPrimary"
+            className="font-mono text-sm text-textSecondary transition-colors hover:text-textPrimary"
           >
             ← Voltar para o blog
           </Link>

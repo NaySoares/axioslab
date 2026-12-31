@@ -38,15 +38,15 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2"
               >
-                <span className="text-[8px] text-torii" aria-hidden="true">◆</span>
-                <span className="font-body text-xs font-light text-stone transition-colors hover:text-washi">
+                <span className="text-[8px] text-accentInk" aria-hidden="true">◆</span>
+                <span className="font-body text-xs font-light text-stone transition-colors hover:text-accentInk">
                   {link.label}
                 </span>
               </a>
             ) : (
               <Link key={link.label} href={link.href} className="flex items-center gap-2">
-                <span className="text-[8px] text-torii" aria-hidden="true">◆</span>
-                <span className="font-body text-xs font-light text-stone transition-colors hover:text-washi">
+                <span className="text-[8px] text-accentInk" aria-hidden="true">◆</span>
+                <span className="font-body text-xs font-light text-stone transition-colors hover:text-accentInk">
                   {link.label}
                 </span>
               </Link>

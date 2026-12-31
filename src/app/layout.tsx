@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import { Navbar } from "../components/Navbar/Navbar";
 import { MotionProvider } from "../components/MotionProvider";
 
 import "./globals.css";
 
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-cormorant-garamond",
+/* Fontes do artigo "Kindle: a tela que ninguém consegue copiar":
+   serifada nos títulos, sans no corpo, mono em rótulos e metadados. */
+const plexSerif = IBM_Plex_Serif({
+  variable: "--font-plex-serif",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const siteUrl = "https://axioslab.com.br";
@@ -54,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistMono.variable} ${cormorantGaramond.variable} antialiased`}
+        className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
       >
         <MotionProvider>
           <Navbar />

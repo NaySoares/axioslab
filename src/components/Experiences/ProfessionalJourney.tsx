@@ -15,7 +15,7 @@ function CompanyMark({ experience }: { experience: IProfessionalExperience }) {
         width={36}
         height={36}
         alt={`Logo de ${experience.company}`}
-        className="h-9 w-9 shrink-0 rounded object-contain ring-1 ring-[#262626]"
+        className="h-9 w-9 shrink-0 rounded object-contain ring-1 ring-line"
         src={experience.imageUrl}
       />
     );
@@ -23,7 +23,7 @@ function CompanyMark({ experience }: { experience: IProfessionalExperience }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-torii font-geistMono text-xs font-bold text-washi ring-1 ring-[#262626]"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-accent font-mono text-xs font-bold text-white ring-1 ring-line"
     >
       {experience.company.slice(0, 2).toUpperCase()}
     </span>
@@ -56,7 +56,7 @@ function ExperienceDetails({ experience }: { experience: IProfessionalExperience
           <ul className="mt-3 space-y-2 pl-1">
             {experience.details.map((detail) => (
               <li key={detail} className="flex gap-2 text-sm leading-[1.6] text-textPrimary">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-torii" aria-hidden="true" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <span>{detail}</span>
               </li>
             ))}
@@ -103,12 +103,12 @@ function ItemProfessional({ experience }: { experience: IProfessionalExperience 
             · {experience.localization}
           </p>
         </div>
-        <span className="ml-auto shrink-0 rounded-md border border-[#404040]/50 bg-[#262626] px-2.5 py-1 font-geistMono text-xs tabular-nums text-textPrimary">
+        <span className="ml-auto shrink-0 rounded-md border border-line bg-soft px-2.5 py-1 font-mono text-xs tabular-nums text-textPrimary">
           {getYear(experience.initialDate)} –{" "}
           {experience.isCurrent ? "atual" : getYear(experience.endDate ?? "")}
         </span>
       </div>
-      <p className="mt-2 font-geistMono text-xs tabular-nums text-textSecondary">
+      <p className="mt-2 font-mono text-xs tabular-nums text-textSecondary">
         {formatPeriod(experience.initialDate, experience.endDate)} ·{" "}
         {getDuration(experience.initialDate, experience.endDate)}
       </p>
@@ -119,7 +119,7 @@ function ItemProfessional({ experience }: { experience: IProfessionalExperience 
         {experience.technologies.map((technology) => (
           <li
             key={technology}
-            className="rounded-md border border-[#404040]/50 bg-[#262626] px-2 py-1 text-[0.6875rem] font-medium text-textSecondary"
+            className="rounded-md border border-line bg-soft px-2 py-1 text-[0.6875rem] font-medium text-textSecondary"
           >
             {technology}
           </li>
@@ -133,11 +133,11 @@ function ItemProfessional({ experience }: { experience: IProfessionalExperience 
 export function ProfessionalJourney() {
   const ordered = [...professionalExperiences].sort((a, b) => b.index - a.index);
   return (
-    <div className="min-w-0 font-geistMono">
+    <div className="min-w-0 font-sans">
       <h3 className="mb-6 text-base font-medium uppercase tracking-[0.2em] text-textSecondary">
         Carreira profissional
       </h3>
-      <div className="space-y-12 border-l border-[#404040]/40 pl-5 sm:pl-7">
+      <div className="space-y-12 border-l border-line pl-5 sm:pl-7">
         {ordered.map((experience) => (
           <ItemProfessional key={experience.id} experience={experience} />
         ))}

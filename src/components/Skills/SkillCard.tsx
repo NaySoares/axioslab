@@ -36,7 +36,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
                   {item.company} · {getYear(item.initialDate)} – {item.endDate ? getYear(item.endDate) : "atual"}
                 </div>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-[#404040] group-hover:text-[#6b6b6b]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accentInk">
                 <path d="m9 18 6-6-6-6"></path>
               </svg>
             </button>
@@ -71,7 +71,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
                   {item.institution} · {getYear(item.initialDate)} – {getYear(item.endDate)}
                 </div>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-[#404040] group-hover:text-[#6b6b6b]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accentInk">
                 <path d="m9 18 6-6-6-6"></path>
               </svg>
             </button>
@@ -106,7 +106,7 @@ const CardItem = ({ skill, onClose }: { skill: ISkill, onClose: () => void }) =>
                   {item.descriptionModal}
                 </div>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-[#404040] group-hover:text-[#6b6b6b]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accentInk">
                 <path d="m9 18 6-6-6-6"></path>
               </svg>
             </button>
@@ -166,11 +166,11 @@ export function SkillCard({ skill, onClose }: { skill: ISkill; onClose: () => vo
       animate={{ opacity: 1, y: 0}}
       transition={{ duration: 0.1, ease: "linear" }}
       role="dialog" aria-label={`Onde usei ${skill.skill}`}
-      className="fixed bottom-4 left-4 right-4 z-50 grid max-w-80 gap-4 rounded-lg border border-[#333]/60 bg-surface p-0 font-geistMono shadow-2xl sm:bottom-8 sm:left-8 sm:right-auto"
+      className="fixed bottom-4 left-4 right-4 z-50 grid max-w-80 gap-4 rounded-lg border border-line bg-surface p-0 font-sans shadow-2xl sm:bottom-8 sm:left-8 sm:right-auto"
       tabIndex={-1}>
-        <div className="border-b border-[#262626]/40 px-4 py-3">
+        <div className="border-b border-line px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-medium leading-tight text-[#f5f5f0]">
+            <h2 className="text-sm font-medium leading-tight text-textPrimary">
               {skill.skill}
             </h2>
             <div className="flex flex-wrap gap-1">
@@ -178,7 +178,7 @@ export function SkillCard({ skill, onClose }: { skill: ISkill; onClose: () => vo
                 if (category === "Tudo") return null;
 
                 return (
-                  <span key={category} className="rounded border border-[#333]/40 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-[#6b6b6b]">
+                  <span key={category} className="rounded border border-line px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted">
                     {category}
                   </span>
                 )})}

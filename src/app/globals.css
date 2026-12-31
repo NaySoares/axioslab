@@ -1,35 +1,74 @@
 @import "tailwindcss";
 
-/* Tema escuro forçado: o site foi desenhado escuro e não depende mais
-   do modo claro/escuro do sistema do visitante. */
+/*
+ * Tema extraído do artigo "Kindle: a tela que ninguém consegue copiar"
+ * (post literal em /blog/kindle-a-tela-que-ninguem-consegue-copiar/):
+ * IBM Plex Serif nos títulos, IBM Plex Sans no corpo, IBM Plex Mono em
+ * rótulos/metadados; tinta quase-preta sobre branco, laranja como acento
+ * e teal como apoio. Como no artigo, o esquema segue o sistema do
+ * visitante (claro/escuro), sem forçar um dos dois.
+ */
 :root {
-  --background: #0a0a0a;
-  --foreground: #e8dfd3;
-  color-scheme: dark;
+  --bg: #ffffff;
+  --ink: #111312;
+  --muted: #5b625e;
+  --line: #dfe3df;
+  --soft: #f2f4f1;
+  --accent: #e85d04;
+  --accent-ink: #b34700;
+  --teal: #0e7c7b;
+  --teal-soft: #e3f0ee;
+  --dark: #101312;
+  --dark-ink: #f4f5f3;
+  --dark-muted: #a9b3ac;
+  --card: #ffffff;
+  --shadow: 0 18px 45px rgba(16, 19, 18, 0.1);
+  --radius: 18px;
+  color-scheme: light dark;
 }
 
-@theme {
-  --color-torii: #b22235;
-  --color-textPrimary: #e8dfd3;
-  /* Clareado em relação ao original (#7a756e) para contraste legível no fundo escuro. */
-  --color-textSecondary: #a79e92;
-  --color-elevated: #161616;
-  --color-surface: #141414;
-  --color-borderInk: #2a2a2a;
-  --color-washi: #f5f5f0;
-  --color-stone: #a79e92;
-  --color-muted: #8a8378;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e100f;
+    --ink: #eef1ee;
+    --muted: #a7b0a9;
+    --line: #2a2f2c;
+    --soft: #171a18;
+    --accent: #ff7a29;
+    --accent-ink: #ffa06b;
+    --teal: #3ec6c2;
+    --teal-soft: #14302e;
+    --card: #151816;
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-cormorant-garamond), Georgia, serif;
-  --font-display: var(--font-cormorant-garamond), Georgia, serif;
-  --font-body: var(--font-cormorant-garamond), Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-geistMono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-cormorantGaramond: var(--font-cormorant-garamond), Georgia, serif;
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-accent: var(--accent);
+  --color-accentInk: var(--accent-ink);
+  --color-teal: var(--teal);
+  --color-tealSoft: var(--teal-soft);
+  --color-soft: var(--soft);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  /* Nomes antigos do site, agora apontando para a paleta do artigo. */
+  --color-textPrimary: var(--ink);
+  --color-textSecondary: var(--muted);
+  --color-elevated: var(--card);
+  --color-surface: var(--soft);
+  --color-borderInk: var(--line);
+  --color-stone: var(--muted);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-display: var(--font-plex-serif), Georgia, serif;
+  --font-body: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* Raios do artigo: cards de 18px, superfícies internas de 14px. */
+  --radius-xl: 1.125rem;
+  --radius-lg: 0.875rem;
+  --shadow-card: var(--shadow);
 }
 
 html {
@@ -37,20 +76,21 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 ::selection {
-  background: #b22235;
-  color: #f5f5f0;
+  background: var(--accent);
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid #b22235;
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,27 +138,30 @@ body {
   background: linear-gradient(
     90deg,
     transparent 49.5%,
-    rgba(232, 223, 211, 0.35) 50%,
+    color-mix(in srgb, var(--ink) 35%, transparent) 50%,
     transparent 50.5%
   );
   animation: light-sweep 1.5s linear;
   pointer-events: none;
 }
 
-/* Leitor de Markdown (posts do blog) */
+/* Leitor de Markdown (posts do blog), na tipografia do artigo:
+   corpo em sans, títulos em serifada, links no laranja de texto. */
 .markdown {
-  color: #d8d2c7;
-  font-size: 1.05rem;
-  line-height: 1.8;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   overflow-wrap: break-word;
 }
 .markdown h1,
 .markdown h2,
 .markdown h3,
 .markdown h4 {
-  color: #f5f5f0;
+  color: var(--ink);
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 .markdown h1 {
   font-size: 2.2rem;
@@ -136,15 +179,15 @@ body {
   margin: 1rem 0;
 }
 .markdown strong {
-  color: #f5f5f0;
+  color: var(--ink);
 }
 .markdown a {
-  color: #e0657a;
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .markdown a:hover {
-  color: #ef8a9c;
+  color: var(--accent);
 }
 .markdown ul,
 .markdown ol {
@@ -162,38 +205,41 @@ body {
 }
 .markdown blockquote {
   margin: 1.5rem 0;
-  padding: 1rem 1.5rem;
-  border-left: 4px solid #b22235;
-  background: #161616;
-  color: #b8b0a2;
-  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--accent);
+  background: var(--teal-soft);
+  color: var(--ink);
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 .markdown code {
   padding: 0.15rem 0.4rem;
-  background: #262626;
-  color: #e8dfd3;
+  background: var(--soft);
+  color: var(--ink);
   border-radius: 0.35rem;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono);
   font-size: 0.88em;
 }
 .markdown pre {
   margin: 1.5rem 0;
   padding: 1.25rem;
   overflow-x: auto;
-  background: #0d1117;
-  border: 1px solid #262626;
-  border-radius: 0.75rem;
+  /* Painel escuro do artigo, igual nos dois esquemas. */
+  background: var(--dark);
+  color: var(--dark-ink);
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
 }
 .markdown pre code {
   padding: 0;
   background: transparent;
+  color: inherit;
   font-size: 0.9rem;
 }
 .markdown img {
   max-width: 100%;
   height: auto;
   margin: 1.5rem auto;
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
 }
 .markdown table {
   width: 100%;
@@ -205,20 +251,20 @@ body {
 .markdown th,
 .markdown td {
   padding: 0.75rem 1rem;
-  border: 1px solid #333;
+  border-bottom: 1px solid var(--line);
   text-align: left;
 }
 .markdown th {
-  background: #1f1f1f;
-  color: #f5f5f0;
-}
-.markdown tr:nth-child(even) {
-  background: #141414;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .markdown hr {
   margin: 3rem 0;
   border: none;
-  border-top: 1px solid #333;
+  border-top: 2px solid var(--ink);
 }
 @media (max-width: 640px) {
   .markdown {

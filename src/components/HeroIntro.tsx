@@ -40,22 +40,21 @@ function Circles() {
         className="aspect-square h-auto w-full"
       >
         <motion.circle
-          cx="300" cy="300" r="298" stroke="#E8DFD3" strokeWidth="2" fill="none"
+          cx="300" cy="300" r="298" stroke="currentColor" className="text-textPrimary" strokeWidth="2" fill="none"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.9 }}
           transition={{ duration: 1.2, ease: "easeOut", delay: 0.15 }}
         />
         <motion.circle
-          cx="300" cy="300" r="220" stroke="#7A756E" strokeWidth="1" fill="none"
+          cx="300" cy="300" r="220" stroke="currentColor" className="text-textSecondary" strokeWidth="1" fill="none"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.6 }}
           transition={{ duration: 1.1, ease: "easeOut", delay: 0.3 }}
         />
         <motion.circle
-          cx="300" cy="300" r="180" stroke="rgba(178,34,53,0.45)" strokeWidth="1" fill="none"
+          cx="300" cy="300" r="180" style={{ stroke: "var(--accent)", transformOrigin: "300px 300px" }} strokeWidth="1" fill="none"
           animate={{ scale: [1, 1.35], opacity: [0.5, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeOut", delay: 1.2 }}
-          style={{ transformOrigin: "300px 300px" }}
         />
       </svg>
     </motion.div>
@@ -113,7 +112,7 @@ export function HeroIntro() {
         </motion.div>
         <motion.p
           variants={fadeUp}
-          className="font-geistMono text-xs uppercase tracking-[2px] text-textSecondary"
+          className="font-mono text-xs uppercase tracking-[2px] text-textSecondary"
         >
           Belém, PA
         </motion.p>

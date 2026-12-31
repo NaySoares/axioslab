@@ -1,10 +1,10 @@
 const baseClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-6 py-2.5 text-sm font-medium transition-colors duration-300";
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-6 py-2.5 text-sm font-medium transition-colors duration-300";
 const variantClass = {
   primary:
-    "border-textSecondary/40 bg-[#161616]/60 text-textPrimary hover:border-[#737373] hover:bg-[#262626]",
+    "border-line bg-card text-textPrimary hover:border-accent",
   accent:
-    "border-torii bg-torii text-washi hover:bg-[#8f1b2c] hover:border-[#8f1b2c]",
+    "border-accent bg-accent text-white hover:border-accentInk",
 };
 
 function DownloadIcon() {

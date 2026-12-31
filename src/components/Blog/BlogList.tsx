@@ -20,7 +20,7 @@ function PostCard({ post }: { post: PostSummary }) {
     >
       <Link
         href={`/blog/${post.slug}/`}
-        className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040] sm:flex-row"
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-elevated/95 no-underline transition-colors hover:border-accent sm:flex-row"
         aria-label={`Ler: ${post.title}`}
       >
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface sm:aspect-auto sm:min-h-56 sm:w-64 lg:w-72">
@@ -32,8 +32,8 @@ function PostCard({ post }: { post: PostSummary }) {
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
-        <div className="flex flex-1 flex-col justify-center p-5 font-geistMono sm:p-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
+        <div className="flex flex-1 flex-col justify-center p-5 font-sans sm:p-7">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accentInk">
             {post.tags.length > 0 ? post.tags.join(" · ") : post.subject}
           </p>
           <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-textPrimary md:text-3xl">
@@ -52,7 +52,7 @@ function PostCard({ post }: { post: PostSummary }) {
           {post.skills.length > 0 && (
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Assuntos do post">
               {post.skills.map((skill) => (
-                <li key={skill} className="rounded-full border border-[#333]/70 px-3 py-1 text-[11px] text-textPrimary">
+                <li key={skill} className="rounded-full border border-line px-3 py-1 text-[11px] text-textPrimary">
                   {skill}
                 </li>
               ))}
@@ -93,10 +93,10 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
               type="button"
               aria-pressed={subject === item}
               onClick={() => setSubject(item)}
-              className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 font-geistMono text-xs transition-colors ${
+              className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 font-mono text-xs transition-colors ${
                 subject === item
-                  ? "border-torii bg-torii text-washi"
-                  : "border-[#333]/70 text-textSecondary hover:border-[#555] hover:text-textPrimary"
+                  ? "border-accent bg-accent text-white"
+                  : "border-line text-textSecondary hover:border-accent hover:text-textPrimary"
               }`}
             >
               {item}
@@ -110,7 +110,7 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Buscar posts…"
-            className="min-h-11 w-full rounded-md border border-[#333]/70 bg-surface px-4 py-2 font-geistMono text-sm text-textPrimary placeholder:text-muted"
+            className="min-h-11 w-full rounded-md border border-line bg-card px-4 py-2 font-mono text-sm text-textPrimary placeholder:text-muted"
           />
         </label>
       </div>

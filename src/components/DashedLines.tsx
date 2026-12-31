@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 export function DashedLines() {
-  const colorStroke = "#6b728078";
+  const colorStroke = "var(--line)";
   return (
      <motion.div
         initial={{ opacity: 0, y: 0 }}

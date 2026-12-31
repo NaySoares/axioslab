@@ -65,13 +65,13 @@ export default async function PostPage({
       <main className="relative mx-auto w-full max-w-4xl px-4 pb-16 pt-28 font-sans sm:px-8 md:pt-32">
         <Link
           href="/blog/"
-          className="font-geistMono text-sm text-textSecondary transition-colors hover:text-textPrimary"
+          className="font-mono text-sm text-textSecondary transition-colors hover:text-textPrimary"
         >
           ← Voltar para o blog
         </Link>
 
         <article className="mt-8">
-          <p className="font-geistMono text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-accentInk">
             {post.subject}
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-textPrimary md:text-5xl">
@@ -80,7 +80,7 @@ export default async function PostPage({
           <p className="mt-4 font-body text-lg font-light leading-relaxed text-textSecondary">
             {post.description}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-geistMono text-xs text-textSecondary">
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-textSecondary">
             <span>Eli Soares</span>
             <span aria-hidden="true">•</span>
             <time dateTime={post.date}>{formatFullDate(post.date)}</time>
@@ -108,7 +108,7 @@ export default async function PostPage({
               {post.skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-full border border-[#333]/70 px-3 py-1 font-geistMono text-[11px] text-textPrimary"
+                  className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-textPrimary"
                 >
                   {skill}
                 </li>
@@ -118,7 +118,7 @@ export default async function PostPage({
         </article>
 
         {others.length > 0 && (
-          <section aria-labelledby="outros-posts" className="mt-16 border-t border-[#2a2a2a] pt-10">
+          <section aria-labelledby="outros-posts" className="mt-16 border-t border-line pt-10">
             <h2 id="outros-posts" className="font-display text-2xl font-bold text-textPrimary">
               Continue lendo
             </h2>
@@ -127,7 +127,7 @@ export default async function PostPage({
                 <li key={item.slug}>
                   <Link
                     href={`/blog/${item.slug}/`}
-                    className="group block overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040]"
+                    className="group block overflow-hidden rounded-xl border border-line bg-elevated/95 no-underline transition-colors hover:border-accent"
                   >
                     <span className="relative block aspect-[16/10] w-full overflow-hidden bg-surface">
                       <Image
@@ -139,7 +139,7 @@ export default async function PostPage({
                       />
                     </span>
                     <span className="block p-4">
-                      <span className="block font-geistMono text-[10px] font-semibold uppercase tracking-[0.18em] text-torii">
+                      <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accentInk">
                         {item.subject}
                       </span>
                       <span className="mt-1 block font-display text-lg font-bold leading-snug text-textPrimary">

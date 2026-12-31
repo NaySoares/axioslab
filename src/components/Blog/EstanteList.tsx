@@ -53,10 +53,10 @@ export function EstanteList({ books }: { books: IBook[] }) {
               type="button"
               aria-pressed={status === option.value}
               onClick={() => setStatus(option.value)}
-              className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 font-geistMono text-xs transition-colors ${
+              className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 font-mono text-xs transition-colors ${
                 status === option.value
-                  ? "border-torii bg-torii text-washi"
-                  : "border-[#333]/70 text-textSecondary hover:border-[#555] hover:text-textPrimary"
+                  ? "border-accent bg-accent text-white"
+                  : "border-line text-textSecondary hover:border-accent hover:text-textPrimary"
               }`}
             >
               {option.label}
@@ -71,15 +71,15 @@ export function EstanteList({ books }: { books: IBook[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar título ou autor…"
-              className="min-h-11 w-full rounded-md border border-[#333]/70 bg-surface px-4 py-2 font-geistMono text-sm text-textPrimary placeholder:text-muted"
+              className="min-h-11 w-full rounded-md border border-line bg-card px-4 py-2 font-mono text-sm text-textPrimary placeholder:text-muted"
             />
           </label>
-          <label className="flex items-center gap-2 font-geistMono text-xs text-textSecondary">
+          <label className="flex items-center gap-2 font-mono text-xs text-textSecondary">
             Ordenar
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value as SortOrder)}
-              className="min-h-11 cursor-pointer rounded-md border border-[#333]/70 bg-surface px-3 py-2 text-sm text-textPrimary"
+              className="min-h-11 cursor-pointer rounded-md border border-line bg-card px-3 py-2 text-sm text-textPrimary"
             >
               <option value="recentes">Mais recentes</option>
               <option value="nota">Maior nota</option>
@@ -89,7 +89,7 @@ export function EstanteList({ books }: { books: IBook[] }) {
         </div>
       </div>
 
-      <p className="mt-6 font-geistMono text-xs text-textSecondary" aria-live="polite">
+      <p className="mt-6 font-mono text-xs text-textSecondary" aria-live="polite">
         {filtered.length} de {books.length}{" "}
         {books.length === 1 ? "livro" : "livros"}
       </p>

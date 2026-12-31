@@ -15,7 +15,7 @@ export function EstanteCard() {
       <Link
         href="/blog/estante/"
         aria-label="Abrir a Estante: livros que li ou estou lendo"
-        className="group grid overflow-hidden rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 no-underline transition-colors hover:border-[#404040] sm:grid-cols-[280px_1fr]"
+        className="group grid overflow-hidden rounded-xl border border-line bg-elevated/95 no-underline transition-colors hover:border-accent sm:grid-cols-[280px_1fr]"
       >
         <span className="relative flex min-h-44 items-end justify-center gap-3 overflow-hidden bg-surface px-6 pt-8 sm:min-h-full">
           {covers.map((book, index) => (
@@ -35,12 +35,12 @@ export function EstanteCard() {
             </span>
           ))}
         </span>
-        <span className="flex flex-col p-5 font-geistMono sm:p-6">
+        <span className="flex flex-col p-5 font-sans sm:p-6">
           <span className="flex flex-wrap items-center gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accentInk">
               Estante
             </span>
-            <span className="rounded-md border border-[#404040]/50 bg-[#262626] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-textSecondary">
+            <span className="rounded-md border border-line bg-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-textSecondary">
               Fixo
             </span>
           </span>

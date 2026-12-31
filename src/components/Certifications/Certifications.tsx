@@ -14,7 +14,7 @@ function CertificateMark({ certificate }: { certificate: ICertificate }) {
     );
   }
   return (
-    <span aria-hidden="true" className="font-geistMono text-xs font-bold text-textPrimary">
+    <span aria-hidden="true" className="font-mono text-xs font-bold text-textPrimary">
       {certificate.name.slice(0, 2).toUpperCase()}
     </span>
   );
@@ -25,7 +25,7 @@ export function Certifications() {
   return (
     <section
       aria-label="Certificações"
-      className="h-fit w-full font-geistMono lg:max-w-90"
+      className="h-fit w-full font-sans lg:max-w-90"
     >
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-textSecondary">
         Certificações
@@ -34,7 +34,7 @@ export function Certifications() {
         {certificates.map((certificate) => {
           const content = (
             <>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#2a2a2a]/60 bg-[#1f1f1f]/80 p-1">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-soft p-1">
                 <CertificateMark certificate={certificate} />
               </span>
               <span className="min-w-0 flex-1">
@@ -48,13 +48,13 @@ export function Certifications() {
             </>
           );
           return (
-            <li key={certificate.name} className="border-b border-[#262626]/40 last:border-b-0">
+            <li key={certificate.name} className="border-b border-line last:border-b-0">
               {certificate.url ? (
                 <a
                   href={certificate.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 px-1 py-3 transition-colors hover:bg-[#1a1a1a]/50"
+                  className="flex items-center gap-3.5 px-1 py-3 transition-colors hover:bg-soft"
                 >
                   {content}
                 </a>

@@ -8,11 +8,11 @@ export function Stars({ rating }: { rating: number }) {
     <span
       role="img"
       aria-label={`Nota ${rating.toLocaleString("pt-BR")} de 5`}
-      className="font-geistMono text-sm tracking-[2px] text-torii"
+      className="font-mono text-sm tracking-[2px] text-accentInk"
     >
       {"★".repeat(full)}
       {half && "½"}
-      <span className="text-[#404040]">
+      <span className="text-muted">
         {"★".repeat(5 - full - (half ? 1 : 0))}
       </span>
       <span className="ml-2 text-xs tabular-nums text-textSecondary">
@@ -24,7 +24,7 @@ export function Stars({ rating }: { rating: number }) {
 
 export function BookCard({ book }: { book: IBook }) {
   return (
-    <article className="flex h-full gap-4 rounded-xl border border-[#2a2a2a]/80 bg-elevated/95 p-4 font-geistMono transition-colors hover:border-[#404040] sm:gap-5 sm:p-5">
+    <article className="flex h-full gap-4 rounded-xl border border-line bg-elevated/95 p-4 font-sans transition-colors hover:border-accent sm:gap-5 sm:p-5">
       <div className="relative aspect-2/3 w-24 shrink-0 overflow-hidden rounded-md bg-surface sm:w-40">
         <Image
           fill
@@ -36,7 +36,7 @@ export function BookCard({ book }: { book: IBook }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md border border-[#404040]/50 bg-[#262626] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-textSecondary">
+          <span className="rounded-md border border-line bg-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-textSecondary">
             {book.status === "lendo" ? "Lendo agora" : "Lido"}
           </span>
         </div>
@@ -54,7 +54,7 @@ export function BookCard({ book }: { book: IBook }) {
           <a
             href={book.downloadUrl}
             download
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-textPrimary underline decoration-torii decoration-2 underline-offset-4 hover:text-washi"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-textPrimary underline decoration-accent decoration-2 underline-offset-4 hover:text-accentInk"
             aria-label={`Baixar ${book.title}`}
           >
             Baixar o livro <span aria-hidden="true">↓</span>

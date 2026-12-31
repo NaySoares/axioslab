@@ -15,7 +15,7 @@ export function BackgroundGrid({ children }: Readonly<{ children: React.ReactNod
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: 'radial-gradient(circle, #30363c 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, var(--line) 1px, transparent 1px)',
             backgroundSize: '25px 25px',
           }}
         />
