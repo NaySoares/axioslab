@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que arquivos JSON não aceitam comentários? — axioslab</title>
+<meta name="description" content="JSON já aceitou comentários. Foram removidos de propósito — e o motivo diz muito sobre para que o formato foi feito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--ink:#111312;--muted:#5b625e;--line:#dfe3df;--soft:#f2f4f1;
+  --card:#ffffff;--accent:#e85d04;--accent-ink:#b34700;--teal:#0e7c7b;--teal-soft:#e3f0ee;
+  --dark:#101312;--dark-ink:#f4f5f3;--bar:rgba(255,255,255,.82);
+  --serif:"IBM Plex Serif",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --shadow:0 18px 50px rgba(17,19,18,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e100f;--ink:#eef1ee;--muted:#a7b0a9;--line:#2a2f2c;--soft:#171a18;--card:#151816;
+  --accent:#ff7a29;--accent-ink:#ffa06b;--teal:#3ec6c2;--teal-soft:#14302e;--bar:rgba(14,16,15,.82);
+  --shadow:0 18px 50px rgba(0,0,0,.45);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:var(--accent-ink)}
+.bar{position:sticky;top:0;z-index:10;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.brand i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px}
+.bar nav{margin-left:auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;background:var(--card)}
+.bar nav a.read{color:var(--accent-ink);border-color:var(--accent)}
+main{max-width:880px;margin:0 auto;padding:0 20px 90px}
+header{padding:64px 0 8px}
+.kicker{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.12;margin:14px 0 16px}
+.lede{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 22px;max-width:38em}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+figure{margin:34px 0}
+.fig-card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+figcaption{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+section{padding-top:26px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4vw,32px);line-height:1.25;margin:30px 0 12px}
+p{margin:0 0 18px;max-width:42em}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+pre{background:var(--dark);color:var(--dark-ink);border-radius:14px;padding:20px;overflow-x:auto;font-family:var(--mono);font-size:14.5px;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit}
+blockquote{margin:26px 0;padding:18px 22px;background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:0 14px 14px 0;font-family:var(--serif);font-style:italic;font-size:18px}
+ul{padding-left:22px;max-width:42em}
+li{margin-bottom:12px}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin:30px 0}
+.lab h3{font-family:var(--serif);font-size:22px;margin:0 0 6px}
+.lab p{color:var(--muted);font-size:15.5px}
+.lab textarea{width:100%;min-height:170px;resize:vertical;background:var(--dark);color:var(--dark-ink);border:1px solid var(--line);border-radius:14px;padding:16px;font-family:var(--mono);font-size:14.5px;line-height:1.6}
+.lab textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.lab button{font-family:var(--mono);font-size:13px;font-weight:600;border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.lab button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.lab button:hover{border-color:var(--accent)}
+.verdict{border-radius:14px;padding:16px 18px;font-size:15.5px;display:none}
+.verdict.show{display:block}
+.verdict.err{background:#fdeee4;color:#7a2d00;border:1px solid #f3c39a}
+.verdict.ok{background:var(--teal-soft);color:var(--ink);border:1px solid var(--teal)}
+@media (prefers-color-scheme:dark){.verdict.err{background:#33190a;color:#ffc9a3;border-color:#7a3c14}}
+.verdict pre{margin:12px 0 0}
+.fontes{font-size:15px;color:var(--muted)}
+.fontes li{margin-bottom:8px;word-break:break-word}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="/"><i></i>axioslab</a>
+  <nav id="indice" aria-label="Índice do artigo">
+    <a href="#removido">Removido</a>
+    <a href="#especificacao">Especificação</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#truque">O truque</a>
+    <a href="#alternativas">Alternativas</a>
+    <a href="#para-que-serve">Para que serve</a>
+    <a href="#fontes">Fontes</a>
+  </nav>
+</div></div>
+
+<main>
+<header>
+  <div class="kicker">Curiosidades · Tecnologia</div>
+  <h1>Por que arquivos JSON não aceitam comentários?</h1>
+  <p class="lede">JSON já aceitou comentários. Foram removidos de propósito — e o motivo diz muito sobre para que o formato foi feito.</p>
+  <div class="meta"><span>17 de dezembro de 2026</span><span>Leitura de ~5 min</span><span>axioslab</span></div>
+</header>
+
+<figure>
+  <div class="fig-card">
+  <svg viewBox="0 0 760 360" role="img" aria-label="Ilustração: um formulário com o campo de observações cancelado ao lado de um arquivo JSON cujo comentário é rejeitado" style="width:100%;height:auto;display:block">
+    <rect x="40" y="40" width="300" height="280" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <text x="70" y="86" font-family="IBM Plex Mono,monospace" font-size="15" fill="var(--muted)">FORMULÁRIO DE REEMBOLSO</text>
+    <rect x="70" y="108" width="240" height="34" rx="8" fill="var(--soft)"/>
+    <rect x="70" y="156" width="240" height="34" rx="8" fill="var(--soft)"/>
+    <text x="70" y="224" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--muted)">OBSERVAÇÕES</text>
+    <rect x="70" y="236" width="240" height="56" rx="8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 6"/>
+    <line x1="78" y1="286" x2="302" y2="242" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="78" y1="242" x2="302" y2="286" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+    <g transform="rotate(-8 190 264)"><rect x="96" y="246" width="188" height="36" rx="18" fill="var(--accent)"/><text x="190" y="270" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="600" fill="#ffffff">CAMPO CANCELADO</text></g>
+    <rect x="420" y="40" width="300" height="280" rx="14" fill="#101312"/>
+    <circle cx="452" cy="72" r="6" fill="#e85d04"/><circle cx="476" cy="72" r="6" fill="#0e7c7b"/><circle cx="500" cy="72" r="6" fill="#5b625e"/>
+    <text x="452" y="128" font-family="IBM Plex Mono,monospace" font-size="19" fill="#f4f5f3">{</text>
+    <text x="482" y="164" font-family="IBM Plex Mono,monospace" font-size="17" fill="#8a938e">// aumentado depois</text>
+    <text x="482" y="192" font-family="IBM Plex Mono,monospace" font-size="17" fill="#8a938e">// da queda de março</text>
+    <line x1="476" y1="186" x2="700" y2="140" stroke="#e85d04" stroke-width="4" stroke-linecap="round"/>
+    <text x="482" y="238" font-family="IBM Plex Mono,monospace" font-size="19" fill="#f4f5f3">"timeout": <tspan fill="#ff7a29">30</tspan></text>
+    <text x="452" y="278" font-family="IBM Plex Mono,monospace" font-size="19" fill="#f4f5f3">}</text>
+    <text x="452" y="312" font-family="IBM Plex Mono,monospace" font-size="13" fill="#e85d04">SyntaxError: Unexpected token /</text>
+  </svg>
+  </div>
+  <figcaption>O campo de observações cancelado — no formulário e no arquivo.</figcaption>
+</figure>
+
+<p>Quem já tentou escrever um comentário num arquivo JSON conhece a cena: você coloca um <code>//</code> inocente explicando por que aquele valor é 30 e não 10, salva, e o programa responde com um erro de sintaxe. Essa decisão, de não permitir comentários nem sempre existiu.</p>
+
+<section id="removido">
+<h2>Já teve comentário, e foi removido</h2>
+<p>No começo, o JSON aceitava comentários <code>//</code> e <code>/* */</code>, herdados do JavaScript, de onde ele nasceu. Depois, Douglas Crockford, o criador do JSON, percebeu que algumas pessoas começaram a esconder instruções de análise dentro dos comentários: regras que só um programa específico entendia e que mudavam o jeito de interpretar os dados.</p>
+<p>O problema é fácil de enxergar. Se um comentário pode carregar uma instrução, o mesmo arquivo passa a significar coisas diferentes dependendo de quem lê: um programa segue a instrução escondida, outro ignora, e os dois estão "certos". Para um formato cuja razão de existir é fazer sistemas diferentes concordarem sobre os mesmos dados isso é um problema.</p>
+<p>A solução dele foi cortar o mal pela raiz: eliminou os comentários da definição. Anos depois, ele resumiu o motivo numa frase que virou a citação oficial do assunto: removeu os comentários porque viu gente usando-os para guardar diretivas de análise, uma prática que teria destruído a interoperabilidade.</p>
+<p>É como se alguém escrevesse às escondidas regras de aprovação no campo de observações de um formulário de reembolso, e o criador, no fim, acabasse cancelando o campo de observações.</p>
+<p>Desde então, os programadores que só queriam escrever umas poucas linhas de observações também acabaram pagando o pato.</p>
+<blockquote>Se você é só um curioso sobre o erro em comentários no JSON, esse post ja terminou. Mas caso queira saber um pouco mais…</blockquote>
+</section>
+
+<section id="especificacao">
+<h2>O que a especificação diz hoje</h2>
+<p>Hoje, o JSON é definido por dois documentos que dizem a mesma coisa: a RFC 8259 e a ECMA-404. Nenhum dos dois tem sintaxe de comentário. Não é que exista uma regra escrita "comentários são proibidos", é um pouco mais que isso: a gramática simplesmente não tem onde um comentário caiba. Entre um token e outro, só são permitidos quatro caracteres de espaço em branco: espaço, tabulação, quebra de linha e retorno de carro. A barra não é nenhum deles, então o parser rigoroso rejeita o arquivo no primeiro <code>/</code> que encontra.</p>
+<p>Tem um detalhe que explica muita confusão, a seção 9 da RFC diz que um parser <em>pode</em> aceitar formas que não são JSON, como extensão. É por isso que algumas ferramentas leem comentários sem reclamar e outras quebram, as duas estão dentro da especificação. Quem escreve o arquivo, porém, não tem garantia nenhuma. Se o próximo programa da fila for rigoroso, o arquivo com comentário para de funcionar.</p>
+<p>O próprio Crockford tinha uma resposta para quem queria comentar arquivo de configuração: comente à vontade, mas remova os comentários antes de entregar o arquivo ao parser. Na época, ele sugeria passar o arquivo pelo JSMin. O comentário fica no arquivo que a pessoa edita mas nunca ia junto com o dado.</p>
+</section>
+
+<div class="lab" id="laboratorio">
+  <h3>Laboratório: o mesmo arquivo, dois parsers</h3>
+  <p>Edite o arquivo abaixo e entregue aos dois parsers. O rigoroso segue a RFC 8259 ao pé da letra; o tolerante remove os comentários antes de ler, como o Crockford sugeria.</p>
+  <textarea id="entrada" spellcheck="false" aria-label="Arquivo JSON editável">{
+  // timeout em segundos, aumentado depois da queda de março
+  "timeout": 30,
+  "retentativas": 3 /* mais que isso vira tempestade */
+}</textarea>
+  <div class="row">
+    <button class="primary" id="btn-rigoroso" type="button">Parser rigoroso (RFC 8259)</button>
+    <button id="btn-tolerante" type="button">Parser tolerante (remove comentários)</button>
+  </div>
+  <div class="verdict" id="veredito" role="status"></div>
+</div>
+
+<section id="truque">
+<h2>O truque da chave "_comment"</h2>
+<p>Sem comentário de verdade, muita gente improvisa:</p>
+<pre><code>{
+  "_comment": "timeout em segundos, aumentado depois da queda de março",
+  "timeout": 30
+}</code></pre>
+<p>Funciona, no sentido de que o arquivo continua sendo JSON válido. Mas o truque tem custo, aquilo deixou de ser comentário e virou dado. A chave viaja junto quando o arquivo é enviado para outro sistema, aparece quando alguém lê o objeto no programa e pode até fazer a validação falhar, se houver um schema dizendo quais chaves são permitidas. É uma anotação disfarçada de informação, exatamente o tipo de mistura que a remoção dos comentários queria evitar, só que agora visível.</p>
+</section>
+
+<section id="alternativas">
+<h2>As alternativas que existem de verdade</h2>
+<p>A necessidade de comentar não desapareceu, então o ecossistema criou saídas:</p>
+<ul>
+<li><strong>JSONC</strong> é o "JSON com comentários" do VS Code: aceita <code>//</code>, <code>/* */</code> e, dependendo da ferramenta, vírgula sobrando no fim. É o formato real de arquivos como <code>settings.json</code> e <code>tsconfig.json</code>, que têm extensão <code>.json</code> mas não são JSON rigoroso. O <code>package.json</code>, por outro lado, continua sendo JSON de verdade, e o comentário lá quebra.</li>
+<li><strong>JSON5</strong> além de comentários, aceita vírgula no fim, chave sem aspas, aspas simples e outras facilidades herdadas do JavaScript. Todo JSON válido é JSON5 válido, mas o contrário precisa de um parser próprio.</li>
+<li><strong>Hjson</strong> relaxa ainda mais a sintaxe pensando em quem edita na mão, comentários com <code>#</code>, <code>//</code> ou <code>/* */</code>, vírgulas opcionais, textos sem aspas. A proposta dele é ser a camada que a pessoa edita, convertida para JSON quando a máquina vai ler.</li>
+<li><strong>YAML e TOML</strong> nem tentam ser JSON, nasceram como formato de configuração e têm comentário com <code>#</code> desde a especificação. Se o arquivo é configuração editada por gente e você pode escolher o formato, eles resolvem o problema na origem.</li>
+</ul>
+<p>Nenhuma dessas alternativas substitui o JSON na troca de dados entre sistemas. Elas existem para o outro trabalho, o arquivo que uma pessoa abre, lê e edita.</p>
+</section>
+
+<section id="para-que-serve">
+<h2>No fundo, é uma questão de para que serve</h2>
+<p>A falta de comentários só incomoda num cenário específico: arquivo de configuração mantido por gente, onde o "porquê" de cada valor importa tanto quanto o valor. Na troca de dados entre sistemas — uma API respondendo outra, um serviço mandando informação para o próximo — ninguém sente falta de comentário, porque ninguém lê aquilo, quem gera é um programa, quem consome é outro.</p>
+<p>O JSON foi desenhado para o segundo caso. A decisão do Crockford foi proteger esse caso, mesmo ao custo de irritar quem usa o formato para o primeiro. Dá para discordar do preço, mas é difícil dizer que ele não sabia o que estava fazendo. Trinta anos depois, qualquer programa em qualquer linguagem lê o mesmo JSON do mesmo jeito. O campo de observações continua cancelado e o formulário, pelo menos, ninguém consegue adulterar.</p>
+</section>
+
+<section id="fontes">
+<h2>Fontes</h2>
+<ul class="fontes">
+<li>RFC 8259 — The JavaScript Object Notation (JSON) Data Interchange Format: <a href="https://greenbytes.de/tech/specs/rfc8259.html">greenbytes.de/tech/specs/rfc8259.html</a></li>
+<li>A explicação do Crockford, reproduzida na documentação da biblioteca JSON for Modern C++: <a href="https://json.nlohmann.me/features/comments/">json.nlohmann.me/features/comments/</a></li>
+<li>JSON5 — comentários em JSON e as opções que funcionam: <a href="https://json5.dev/comments-in-json/">json5.dev/comments-in-json/</a></li>
+<li>Especificação do JSON5: <a href="https://json5.dev/spec/">json5.dev/spec/</a></li>
+<li>Hjson, a interface humana para JSON: <a href="https://hjson.github.io/">hjson.github.io</a></li>
+<li>Especificação do TOML (comentários com <code>#</code>): <a href="https://toml.io/en/v1.0.0-rc.1">toml.io/en/v1.0.0-rc.1</a></li>
+<li>Especificação do YAML 1.1 (comentário com <code>#</code>): <a href="https://yaml.org/spec/1.1/current.html">yaml.org/spec/1.1/current.html</a></li>
+</ul>
+</section>
+
+<footer><a href="/blog/">← voltar ao blog</a> · axioslab</footer>
+</main>
+
+<script>
+// Remove comentários // e /* */ respeitando textos entre aspas.
+function removerComentarios(texto){
+  let saida = "", i = 0, emTexto = false;
+  while (i < texto.length){
+    const c = texto[i], prox = texto[i + 1];
+    if (emTexto){
+      saida += c;
+      if (c === "\\") { saida += prox || ""; i += 2; continue; }
+      if (c === '"') emTexto = false;
+      i++; continue;
+    }
+    if (c === '"'){ emTexto = true; saida += c; i++; continue; }
+    if (c === "/" && prox === "/"){
+      while (i < texto.length && texto[i] !== "\n") i++;
+      continue;
+    }
+    if (c === "/" && prox === "*"){
+      i += 2;
+      while (i < texto.length && !(texto[i] === "*" && texto[i + 1] === "/")) i++;
+      i += 2;
+      continue;
+    }
+    saida += c; i++;
+  }
+  return saida;
+}
+function posicao(texto, indice){
+  const antes = texto.slice(0, indice);
+  const linha = antes.split("\n").length;
+  const coluna = indice - antes.lastIndexOf("\n");
+  return { linha, coluna };
+}
+const entrada = document.getElementById("entrada");
+const veredito = document.getElementById("veredito");
+function mostrar(classe, html){
+  veredito.className = "verdict show " + classe;
+  veredito.innerHTML = html;
+}
+function escapar(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+document.getElementById("btn-rigoroso").addEventListener("click", () => {
+  const texto = entrada.value;
+  try {
+    const dados = JSON.parse(texto);
+    mostrar("ok", "<strong>Aceito.</strong> Sem comentários no caminho, o parser rigoroso lê o arquivo sem reclamar.<pre><code>" + escapar(JSON.stringify(dados, null, 2)) + "</code></pre>");
+  } catch (e) {
+    const barra = texto.indexOf("/");
+    let onde = "";
+    if (barra !== -1){
+      const p = posicao(texto, barra);
+      onde = " O primeiro <code>/</code> aparece na <strong>linha " + p.linha + ", coluna " + p.coluna + "</strong> — é ali que a gramática trava.";
+    }
+    mostrar("err", "<strong>Rejeitado.</strong> " + escapar(e.message) + "." + onde);
+  }
+});
+document.getElementById("btn-tolerante").addEventListener("click", () => {
+  const limpo = removerComentarios(entrada.value);
+  try {
+    const dados = JSON.parse(limpo);
+    mostrar("ok", "<strong>Aceito.</strong> Comentários removidos antes da leitura, o dado chega limpo ao parser — o comentário fica no arquivo que a pessoa edita, nunca viaja com o dado.<pre><code>" + escapar(JSON.stringify(dados, null, 2)) + "</code></pre>");
+  } catch (e) {
+    mostrar("err", "<strong>Rejeitado mesmo sem comentários.</strong> " + escapar(e.message) + ". Sobrou algum erro de sintaxe além dos comentários.");
+  }
+});
+// Índice: destaca os tópicos até a posição atual; ao voltar, desmarca.
+const links = [...document.querySelectorAll("#indice a")];
+const secoes = links.map(a => document.querySelector(a.getAttribute("href")));
+function atualizarIndice(){
+  const limite = window.scrollY + 140;
+  links.forEach((a, i) => {
+    const s = secoes[i];
+    a.classList.toggle("read", !!s && s.offsetTop <= limite);
+  });
+}
+addEventListener("scroll", atualizarIndice, { passive: true });
+addEventListener("resize", atualizarIndice);
+atualizarIndice();
+</script>
+</body>
+</html>
