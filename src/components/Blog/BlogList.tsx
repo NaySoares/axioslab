@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import type { IBlogItem } from "@/src/data/blog";
 import { formatFullDate } from "@/src/utils/date";
 
-function BlogCard({ post }: { post: IBlogItem }) {
+function BlogCard({ post, fixed = false }: { post: IBlogItem; fixed?: boolean }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -31,8 +31,17 @@ function BlogCard({ post }: { post: IBlogItem }) {
           />
         </div>
         <div className="flex flex-1 flex-col justify-center p-5 font-geistMono sm:p-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
-            {post.tags.join(" · ")}
+          <p className="flex flex-wrap items-center gap-3">
+            {post.tags.length > 0 && (
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
+                {post.tags.join(" · ")}
+              </span>
+            )}
+            {fixed && (
+              <span className="rounded-md border border-[#404040]/50 bg-[#262626] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-textSecondary">
+                Fixo
+              </span>
+            )}
           </p>
           <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-textPrimary md:text-3xl">
             {post.title}
@@ -70,22 +79,38 @@ export function BlogList({ posts }: { posts: IBlogItem[] }) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("Todos");
 
-  const tags = ["Todos", "Biblioteca", "Tecnologia", "Indústria", "Brasil", "Curiosidades", "Pensamentos"];
+  const tags = ["Todos", "Tecnologia", "Indústria", "Brasil", "Curiosidades", "Pensamentos"];
+
+  const featured = posts.find((post) => post.featured);
+  const regularPosts = useMemo(() => posts.filter((post) => !post.featured), [posts]);
+  // Post fixo só na visão limpa (sem busca nem filtro). Com busca/filtro
+  // ativo, ele sai do topo e só aparece se combinar, como card comum
+  // nos resultados — assim nunca aparece duas vezes nem some de vez
+  // para quem busca "biblioteca" (pelo título/descrição; ela não tem
+  // tag, então nenhum filtro de tag a encontra).
+  const isFiltering = tag !== "Todos" || query.trim() !== "";
 
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("pt-BR");
-    return posts.filter((post) => {
+    const pool = isFiltering ? posts : regularPosts;
+    return pool.filter((post) => {
       const matchesTag = tag === "Todos" || post.tags.includes(tag);
       const haystack = [post.title, post.description, ...post.tags, ...(post.skills ?? [])]
         .join(" ")
         .toLocaleLowerCase("pt-BR");
       return matchesTag && (!term || haystack.includes(term));
     });
-  }, [posts, query, tag]);
+  }, [posts, regularPosts, isFiltering, query, tag]);
 
 
   return (
     <div>
+      {featured && !isFiltering && (
+        <div className="mb-10">
+          <BlogCard post={featured} fixed />
+        </div>
+      )}
+
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tag">
           {tags.map((item) => (

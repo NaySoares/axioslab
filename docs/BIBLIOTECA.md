@@ -5,7 +5,11 @@ organizados em listas (América, Europa, África, Ásia, …), exibidos só
 com capa, título, autor e botão de download. Não há review, nota nem
 status de leitura.
 
-Como todo item do blog, a Biblioteca é um mini-site: uma página web
+Na listagem do blog, a Biblioteca não é um post comum: marcada com
+`featured: true` em `src/data/blog.ts`, ela aparece como destaque fixo
+acima da lista de posts, separada deles, e sem tag — não entra nos
+filtros de tag do blog. Como todo item do blog, ela é
+um mini-site: uma página web
 autocontida em `public/blog/biblioteca/index.html`, com estilo próprio
 (IBM Plex, tema escuro por padrão com alternância para claro salva
 em `localStorage` na chave `axioslab-tema`, acento vermelho `#B22235`,
