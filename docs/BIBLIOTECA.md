@@ -115,6 +115,25 @@ do mesmo jeito. É o caso do primeiro livro da biblioteca:
 (O EPUB traz "Dora Freind" nos metadados; a correção fixa o nome, e o
 título e o tamanho vêm do arquivo.)
 
+## Observação sobre o livro
+
+O campo `observacao` deixa um aviso curto no card: um ícone discreto
+ao lado do título que abre um pop-up com o texto — no hover no PC, no
+toque no celular e pelo teclado. Serve para coisas como idioma ou
+origem da versão:
+
+```json
+{
+  "title": "The Left Hand of Darkness",
+  "author": "Ursula K. Le Guin",
+  "observacao": "Livro em inglês, não existe tradução brasileira"
+}
+```
+
+Outro exemplo: `"observacao": "Versão feita por fã"`. É texto puro
+(nunca HTML) e só existe na correção — não vem do EPUB. Sem o campo
+(ou com ele vazio), nenhum ícone aparece.
+
 ## Um livro em mais de uma lista
 
 O campo `lists` recebe nomes de listas e substitui a pasta como
@@ -173,6 +192,7 @@ Nesta ordem:
 | `format` | texto    | Formato no botão (ex.: `"EPUB"`); deduzido do `file`  |
 | `size`   | texto    | Tamanho no botão (ex.: `"1,3 MB"`); medido do EPUB    |
 | `lists`  | lista    | Nomes das listas do livro; substitui a pasta          |
+| `observacao` | texto | Aviso curto no card (ícone + pop-up); só na correção |
 
 Todos são opcionais. O que a correção não disser vem do EPUB; o que
 nenhum dos dois disser simplesmente não aparece (sem capa vira capa

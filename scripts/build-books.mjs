@@ -398,6 +398,9 @@ function buildBook({ slug, defaultListId, correction, epub }) {
       title: String(title),
       author: String(author),
       ...(cover ? { cover: String(cover) } : {}),
+      ...(typeof data.observacao === "string" && data.observacao.trim()
+        ? { observacao: data.observacao.trim() }
+        : {}),
       ...(download ? { download } : {}),
     },
     listIds,
@@ -488,6 +491,8 @@ function paletteFor(id) {
 const dlIcon =
   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>';
 
+let noteSeq = 0;
+
 function bookHtml(book) {
   const title = escapeHtml(book.title);
   const author = escapeHtml(book.author);
@@ -508,9 +513,15 @@ function bookHtml(book) {
       : " download";
     download = `<a class="dl" href="${escapeHtml(book.download.href)}"${external} aria-label="Baixar ${title}">${dlIcon}Download${meta ? ` <span class="fmt">${escapeHtml(meta)}</span>` : ""}</a>`;
   }
+  let note = "";
+  if (book.observacao) {
+    noteSeq += 1;
+    const noteId = `obs-${noteSeq}`;
+    note = `<span class="note-wrap"><button type="button" class="note-btn" aria-label="Observação sobre este livro" aria-expanded="false" aria-describedby="${noteId}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button><span class="note-pop" id="${noteId}" role="tooltip" hidden>${escapeHtml(book.observacao)}</span></span>`;
+  }
   return `<article class="book" data-search="${escapeHtml(`${book.title} ${book.author}`.toLocaleLowerCase("pt-BR"))}">
       ${cover}
-      <h3>${title}</h3>
+      <div class="title-row"><h3>${title}</h3>${note}</div>
       <p class="author">${author}</p>
       ${download}
     </article>`;
@@ -677,10 +688,31 @@ const html = `<!doctype html>
   .p-areia{background:#c9b894;color:#2c2618}
   .p-papel{background:#e8e2d4;color:#2c2618}
   .p-azulclaro{background:#7d97a8;color:#16222b}
+  .title-row{display:flex;align-items:flex-start;gap:2px;margin:16px 0 2px}
   .book h3{
     font-family:"IBM Plex Serif",serif;font-weight:500;font-size:17px;line-height:1.3;
-    margin:16px 0 2px;
+    margin:0;flex:1;min-width:0;
   }
+  /* observação do livro: ícone discreto ao lado do título, pop-up no
+     hover (PC), no toque/clique (celular) e no foco do teclado */
+  .note-wrap{position:relative;flex:0 0 auto}
+  .note-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;margin:-9px -8px -9px 0;padding:0;
+    background:none;border:none;border-radius:999px;cursor:pointer;
+    color:var(--faint);transition:color .15s,background .15s;
+  }
+  .note-btn:hover,.note-btn[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
+  .note-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .note-pop{
+    position:absolute;top:calc(100% + 2px);left:0;z-index:30;
+    width:max-content;max-width:min(260px,calc(100vw - 36px));
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--shadow);padding:10px 13px;
+    font-size:13.5px;line-height:1.45;text-align:left;
+  }
+  .note-pop[hidden]{display:none}
   .book .author{color:var(--muted);font-size:14.5px;margin:0 0 12px}
   .dl{
     margin-top:auto;align-self:stretch;justify-content:center;display:inline-flex;align-items:center;gap:7px;
@@ -782,6 +814,61 @@ var spy = new IntersectionObserver(function(entries){
   });
 }, { rootMargin: "-30% 0px -55% 0px" });
 document.querySelectorAll("section.shelf").forEach(function(s){ spy.observe(s); });
+
+/* observação do livro: hover/foco abre, clique fixa (celular),
+   Esc ou clique fora fecha; só um pop-up aberto por vez */
+var openNote = null; /* { wrap, btn, pop, pinned } */
+function closeNote(){
+  if (!openNote) return;
+  openNote.pop.hidden = true;
+  openNote.btn.setAttribute("aria-expanded", "false");
+  openNote = null;
+}
+function showNote(wrap, pinned){
+  var btn = wrap.querySelector(".note-btn");
+  var pop = wrap.querySelector(".note-pop");
+  if (openNote && openNote.wrap !== wrap) closeNote();
+  pop.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+  /* não deixa o pop-up cortar nas bordas da tela */
+  pop.style.left = "0px";
+  var rect = pop.getBoundingClientRect();
+  var shift = 0;
+  if (rect.right > window.innerWidth - 12) shift = window.innerWidth - 12 - rect.right;
+  if (rect.left + shift < 12) shift = 12 - rect.left;
+  pop.style.left = shift + "px";
+  openNote = { wrap: wrap, btn: btn, pop: pop, pinned: pinned };
+}
+document.querySelectorAll(".note-wrap").forEach(function(wrap){
+  var btn = wrap.querySelector(".note-btn");
+  wrap.addEventListener("mouseenter", function(){
+    if (!openNote || openNote.wrap !== wrap) showNote(wrap, false);
+  });
+  wrap.addEventListener("mouseleave", function(){
+    if (openNote && openNote.wrap === wrap && !openNote.pinned) closeNote();
+  });
+  btn.addEventListener("focus", function(){
+    if (!openNote || openNote.wrap !== wrap) showNote(wrap, false);
+  });
+  wrap.addEventListener("focusout", function(e){
+    if (openNote && openNote.wrap === wrap && !openNote.pinned &&
+        !wrap.contains(e.relatedTarget)) closeNote();
+  });
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if (openNote && openNote.wrap === wrap && openNote.pinned) closeNote();
+    else showNote(wrap, true);
+  });
+  btn.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && openNote && openNote.wrap === wrap) closeNote();
+  });
+});
+document.addEventListener("click", function(e){
+  if (openNote && !openNote.wrap.contains(e.target)) closeNote();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeNote();
+});
 </script>
 <script>
 (function(){
