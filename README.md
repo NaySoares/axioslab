@@ -59,7 +59,10 @@ visual do site. Em 3 passos:
 3. Adicione a entrada em `src/data/blog.ts` (`href` literal, título,
    descrição, data, capa, tags e, se for texto, `readingMinutes`).
 
-A listagem ordena por data e o sitemap sai dessa lista. Como construir
+A listagem ordena por data e o sitemap sai dessa lista. A Biblioteca é
+a exceção visual: marcada com `featured: true` em `src/data/blog.ts`,
+ela aparece como destaque fixo acima da lista de posts, separada deles
+(com busca ou filtro ativo, entra nos resultados se combinar). Como construir
 a página no padrão visual dos posts: [docs/POSTS-PERSONALIZADOS.md](docs/POSTS-PERSONALIZADOS.md).
 
 ## Como editar a Biblioteca (livros)

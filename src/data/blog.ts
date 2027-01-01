@@ -11,6 +11,9 @@
  * 2. Coloque a capa em public/posts/.
  * 3. Adicione a entrada aqui (a listagem ordena por data, mais novo
  *    primeiro; o sitemap sai desta lista).
+ *
+ * Item com `featured: true` (a Biblioteca) não entra na lista comum:
+ * aparece como destaque separado, acima dos posts.
  * Como construir a página: docs/POSTS-PERSONALIZADOS.md.
  */
 export interface IBlogItem {
@@ -27,6 +30,8 @@ export interface IBlogItem {
   skills?: string[];
   /** Sem tempo de leitura (ex.: Biblioteca), o card não mostra. */
   readingMinutes?: number;
+  /** Destaque separado acima da lista de posts (a Biblioteca). */
+  featured?: boolean;
 }
 
 export const blogItems: IBlogItem[] = [
@@ -38,6 +43,7 @@ export const blogItems: IBlogItem[] = [
     date: "2027-01-01",
     cover: "/posts/biblioteca.svg",
     tags: ["Biblioteca"],
+    featured: true,
   },
   {
     href: "/blog/kindle-a-tela-que-ninguem-consegue-copiar/",
