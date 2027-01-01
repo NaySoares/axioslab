@@ -1,20 +1,19 @@
 # Posts personalizados — como construir
 
-Diretriz para os posts do blog que fogem do formato comum. Escrita a partir
-do que foi feito nos dois primeiros: o artigo do Kindle
+Diretriz para os itens do blog. Escrita a partir do que foi feito nos
+dois primeiros: o artigo do Kindle
 (`/blog/kindle-a-tela-que-ninguem-consegue-copiar/`) e o do JSON
-(`/blog/curiosidades-dev-01/`).
+(`/blog/curiosidades-dev-01/`). A Biblioteca (`/blog/biblioteca/`)
+segue o mesmo modelo, gerada por script (docs/BIBLIOTECA.md).
 
-## O que é um post personalizado
+## O modelo: todo item é um mini-site
 
-Um **post comum** é um arquivo Markdown em `content/posts/` renderizado pelo
-layout padrão do blog. Serve para a maioria dos textos.
-
-Um **post personalizado** é uma página standalone, com estilo e interativos
-próprios, fora do layout padrão. É a exceção, não a regra. Use quando o texto
-pede mais do que texto corrido: ilustrações no meio, um laboratório
-interativo, pop-ups de fontes e termos, uma abertura de artigo. Se o post é
-só texto, ele é comum.
+Não existe mais post comum em Markdown nem sistema de slug. **Cada item
+da seção blog é uma página web própria** — um mini-site autocontido em
+`public/blog/<pasta>/index.html`, com estilo e interativos próprios,
+sem seguir o padrão visual do site. O "post personalizado" deixou de
+ser exceção: é o formato de todo item. Mesmo um texto só corrido entra
+como página própria, seguindo o padrão visual abaixo.
 
 ## Fluxo de trabalho
 
@@ -91,38 +90,28 @@ personalizados novos usam o vermelho `#B22235`.
 
 Palavras do corpo do artigo, **sem a lista de fontes**, divididas por
 200 palavras/minuto, arredondado. O valor aparece no cabeçalho da página e
-no campo `readingMinutes` do arquivo de listagem — os dois iguais.
+no campo `readingMinutes` da entrada em `src/data/blog.ts` — os dois
+iguais. Item que não é texto (ex.: Biblioteca) não tem `readingMinutes`.
 
 ## Mecânica no repositório
 
-Quatro peças, sempre juntas:
+Três peças, sempre juntas:
 
 1. **A página:** HTML autocontido (CSS e JS embutidos, fontes do Google
-   Fonts) em `public/blog/<slug>/index.html`. Como o site é export estático,
-   essa rota serve o arquivo direto. Sem navbar/footer do site — a página tem
-   barra própria.
-2. **O slug** entra em `standalonePostSlugs`, em `src/lib/posts.ts`, para a
-   rota dinâmica `/blog/[slug]` não gerar uma página concorrente.
-3. **A listagem:** `content/posts/<slug>.md` alimenta só a listagem do blog —
-   título, descrição igual à linha de apoio da página, data, capa,
-   `readingMinutes` e tags. O corpo do `.md` é só um comentário apontando
-   para o HTML standalone e para esta diretriz.
-4. **A capa:** SVG tipográfico em `public/posts/<slug>.svg`, nas cores da
+   Fonts) em `public/blog/<pasta>/index.html`. Como o site é export
+   estático, essa rota serve o arquivo direto. Sem navbar/footer do
+   site — a página tem barra própria. O nome da pasta é o endereço
+   (`/blog/<pasta>/`); não há registro de slug em lugar nenhum.
+2. **A listagem:** uma entrada em `src/data/blog.ts` — `href` literal
+   da página, título, descrição igual à linha de apoio, data, capa,
+   tags e `readingMinutes`. A listagem ordena por data e o sitemap sai
+   dessa lista. Não há arquivo `.md` de listagem.
+3. **A capa:** SVG tipográfico em `public/posts/<pasta>.svg`, nas cores da
    página (painel escuro, título em Plex Serif, acento vermelho).
 
-Tags: o frontmatter aceita `tags: [...]` e o filtro do blog encontra o post
-por qualquer uma delas, mantendo o `subject` dos posts antigos. Reuse as
-categorias que já existem; categoria nova só se o tema realmente pedir.
-
-### Cuidado: `generateStaticParams` vazio
-
-Se todos os posts do blog forem standalone, a rota dinâmica fica sem nenhum
-slug para gerar, e com `output: "export"` o Next trata a lista vazia como
-`generateStaticParams` ausente e **quebra o build**. A correção já está em
-`src/app/blog/[slug]/page.tsx`: nesse caso, a rota gera um placeholder
-`__placeholder__` que responde `notFound()`, não entra na listagem e sai
-sozinho assim que houver um post comum. Não remova isso sem testar o build
-com todos os posts standalone.
+Tags: o filtro do blog encontra o item por qualquer tag da entrada.
+Reuse as categorias que já existem; categoria nova só se o tema
+realmente pedir.
 
 ## Checklist antes de abrir a PR
 
@@ -137,6 +126,6 @@ com todos os posts standalone.
       reais no fim.
 - [ ] Acento vermelho `#B22235` e variações, nenhum laranja sobrando.
 - [ ] Claro e escuro conferidos; celular sem rolagem lateral.
-- [ ] Slug em `standalonePostSlugs`; post aparece uma vez só na listagem e é
-      encontrado pelo filtro de cada tag.
+- [ ] Entrada em `src/data/blog.ts` com o `href` certo; item aparece uma
+      vez só na listagem e é encontrado pelo filtro de cada tag.
 - [ ] CI verde no PR. Sem merge e sem deploy — são do Elienai.

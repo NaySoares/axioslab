@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/src/lib/posts";
+import { blogItems } from "@/src/data/blog";
 
 export const dynamic = "force-static";
 
@@ -8,12 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/blog/`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/blog/biblioteca/`, changeFrequency: "weekly", priority: 0.7 },
-    ...getAllPosts().map((post) => ({
-      url: `${base}/blog/${post.slug}/`,
-      lastModified: post.date,
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
+    ...blogItems.map((item) => ({
+      url: `${base}${item.href}`,
+      lastModified: item.date,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
   ];
 }

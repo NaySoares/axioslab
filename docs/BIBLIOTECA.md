@@ -5,10 +5,13 @@ organizados em listas (América, Europa, África, Ásia, …), exibidos só
 com capa, título, autor e botão de download. Não há review, nota nem
 status de leitura.
 
-Ninguém cadastra livro em código. Um script
-(`scripts/build-books.mjs`, sem dependências) roda antes de `pnpm dev`
-e `pnpm build` e gera `src/data/books.generated.json` a partir de duas
-fontes que se combinam:
+Como todo item do blog, a Biblioteca é um mini-site: uma página web
+autocontida em `public/blog/biblioteca/index.html`, com estilo próprio
+(IBM Plex, claro/escuro do sistema, acento vermelho `#B22235`), fora
+do padrão visual do site e sem rota Next. A diferença é que ninguém
+escreve esse HTML à mão: um script (`scripts/build-books.mjs`, sem
+dependências) roda antes de `pnpm dev` e `pnpm build` e gera a página
+a partir de duas fontes que se combinam:
 
 1. **EPUBs** em `public/books/files/<lista>/<slug>.epub` — título,
    autor, capa embutida, formato e tamanho são extraídos dos metadados
@@ -18,8 +21,9 @@ fontes que se combinam:
    Sem EPUB, o JSON sozinho representa o livro na biblioteca, com a
    mesma aparência dos demais.
 
-O `books.generated.json` fica commitado (para lint/typecheck passarem
-em clone limpo) e é regenerado a cada dev/build — não edite à mão.
+O HTML gerado fica commitado (como os outros mini-sites) e é
+regenerado a cada dev/build — não edite à mão; para mudar o visual da
+página, edite o template dentro de `scripts/build-books.mjs`.
 
 ## Adicionar um livro só com o EPUB
 

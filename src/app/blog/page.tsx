@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { BackgroundGrid } from "@/src/components/BackgroundGrid";
 import { Footer } from "@/src/components/Footer";
 import { MarkSubtitle } from "@/src/components/MarkSubtitle";
-import { BibliotecaCard } from "@/src/components/Blog/EstanteCard";
 import { BlogList } from "@/src/components/Blog/BlogList";
 import { Reveal } from "@/src/components/Reveal";
-import { getAllPosts } from "@/src/lib/posts";
+import { blogItems } from "@/src/data/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -21,17 +20,6 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts().map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    description: post.description,
-    date: post.date,
-    cover: post.cover,
-    subject: post.subject,
-    tags: post.tags,
-    skills: post.skills,
-    readingMinutes: post.readingMinutes,
-  }));
   return (
     <BackgroundGrid>
       <main className="relative mx-auto w-full max-w-400 px-4 pb-16 pt-28 font-sans sm:px-8 md:pt-32 lg:px-16 2xl:px-24">
@@ -42,23 +30,11 @@ export default function BlogPage() {
           </h1>
         </Reveal>
 
-        <div className="mt-10">
-          <BibliotecaCard />
-        </div>
-
-        <section aria-labelledby="posts-titulo" className="mt-16">
-          <Reveal>
-            <MarkSubtitle>Textos</MarkSubtitle>
-            <h2
-              id="posts-titulo"
-              className="mt-4 font-display text-3xl font-normal text-textPrimary md:text-[40px]"
-            >
-              Posts
-            </h2>
-          </Reveal>
-          <div className="mt-8">
-            <BlogList posts={posts} />
-          </div>
+        <section aria-labelledby="itens-titulo" className="mt-10">
+          <h2 id="itens-titulo" className="sr-only">
+            Itens do blog
+          </h2>
+          <BlogList posts={blogItems} />
         </section>
       </main>
       <Footer />
