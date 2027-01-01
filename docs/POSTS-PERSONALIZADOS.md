@@ -46,8 +46,14 @@ O padrão é o do artigo do Kindle:
   segundo segue o link.
 - **Fontes no fim**, com os links reais das páginas consultadas. Nada de link
   inventado; citação de fonte secundária é declarada como tal.
-- **Claro/escuro seguindo o sistema** do visitante, e página responsiva,
-  legível no celular sem rolagem lateral.
+- **Botão de voltar** ("← Blog", para `/blog/`) e **alternância de tema**
+  no topo, em pílulas translúcidas com blur. O tema padrão é **escuro**
+  (como o site), sem seguir o aparelho; o leitor pode trocar para claro e
+  a escolha fica salva em `localStorage` na chave `axioslab-tema`,
+  compartilhada entre todos os itens. Mecanismo: `data-theme="dark"|"light"`
+  no `<html>`, variáveis CSS por `:root[data-theme="dark"]`, script no
+  `<head>` antes do CSS para não piscar o tema errado.
+- Página responsiva, legível no celular sem rolagem lateral.
 
 ## Identidade visual
 

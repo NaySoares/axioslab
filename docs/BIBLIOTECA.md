@@ -7,7 +7,9 @@ status de leitura.
 
 Como todo item do blog, a Biblioteca é um mini-site: uma página web
 autocontida em `public/blog/biblioteca/index.html`, com estilo próprio
-(IBM Plex, claro/escuro do sistema, acento vermelho `#B22235`), fora
+(IBM Plex, tema escuro por padrão com alternância para claro salva
+em `localStorage` na chave `axioslab-tema`, acento vermelho `#B22235`,
+botão de voltar para `/blog/` no topo), fora
 do padrão visual do site e sem rota Next. A diferença é que ninguém
 escreve esse HTML à mão: um script (`scripts/build-books.mjs`, sem
 dependências) roda antes de `pnpm dev` e `pnpm build` e gera a página

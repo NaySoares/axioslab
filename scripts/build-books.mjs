@@ -539,11 +539,12 @@ const html = `<!doctype html>
      public/books/files/<lista>/ e das correções em
      content/books/<lista>/. Não edite à mão: rode pnpm books.
      Guia: docs/BIBLIOTECA.md -->
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
+<script>(function(){var t="dark";try{var s=localStorage.getItem("axioslab-tema");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",t);})();</script>
 <meta name="description" content="Biblioteca do Axios Lab: livros organizados em listas, com capa, autor e download." />
 <link rel="icon" href="data:," />
 <title>Biblioteca — Axios Lab</title>
@@ -559,15 +560,13 @@ const html = `<!doctype html>
     --shadow:0 18px 34px -18px rgba(17,19,18,.45), 0 4px 10px -4px rgba(17,19,18,.25);
     --cover-shadow:0 10px 22px -12px rgba(17,19,18,.5), 0 2px 6px -2px rgba(17,19,18,.3);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
+  :root[data-theme="dark"]{
       --bg:#0e100f; --ink:#eef1ee; --muted:#a7aea8; --faint:#767e77;
       --line:#2a2f2c; --surface:#171a18; --surface-2:#1e2220;
       --accent:#d93a52; --accent-deep:#f08a9b; --accent-soft:rgba(217,58,82,.14);
       --bar:rgba(14,16,15,.82);
       --shadow:0 18px 34px -16px rgba(0,0,0,.8), 0 4px 10px -4px rgba(0,0,0,.6);
       --cover-shadow:0 12px 24px -12px rgba(0,0,0,.85), 0 2px 6px -2px rgba(0,0,0,.7);
-    }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -580,11 +579,7 @@ const html = `<!doctype html>
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
   @media (max-width:560px){ .wrap{padding:0 18px} }
   header.top{padding:56px 0 8px}
-  .back{
-    font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);
-    text-decoration:none;display:inline-block;margin-bottom:30px;
-  }
-  .back:hover{color:var(--ink)}
+  .post-bar{margin-bottom:30px;padding-top:0}
   .kicker{
     font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;
     color:var(--accent);margin:0 0 14px;display:flex;align-items:center;gap:12px;
@@ -702,29 +697,27 @@ const html = `<!doctype html>
   .dl .fmt{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:400;opacity:.75}
   .dl:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   .dl:active{transform:translateY(1px)}
-  .dl:focus-visible,.pill:focus-visible,.search input:focus-visible,.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .dl:focus-visible,.pill:focus-visible,.search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .empty{
     display:none;color:var(--muted);border:1px dashed var(--line);border-radius:16px;
     padding:34px 24px;text-align:center;margin:44px 0 10px;font-size:15px;
   }
   .empty.show{display:block}
   .empty b{color:var(--ink);font-family:"IBM Plex Serif",serif;font-weight:500;font-size:18px;display:block;margin-bottom:4px}
-  footer{padding:44px 0 64px;color:var(--muted);font-size:14.5px}
-  footer .box{
-    background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
-  }
-  footer p{margin:0;max-width:760px}
-  footer code{
-    font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink);
-    background:var(--surface-2);border-radius:6px;padding:1px 6px;
-  }
+.post-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 0}
+.post-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);font-family:var(--mono,"IBM Plex Mono",monospace);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+.post-pill:hover{border-color:var(--accent);color:var(--accent-ink,var(--accent-deep,var(--accent)))}
+.post-pill:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="back" href="/blog/">← Blog</a>
+    <div class="post-bar">
+  <a class="post-pill" href="/blog/">← Blog</a>
+  <button type="button" class="post-pill" id="theme-toggle" aria-label="Alternar tema" aria-pressed="true"><span aria-hidden="true" id="theme-icon">☀</span><span id="theme-label">Tema claro</span></button>
+</div>
     <p class="kicker">BIBLIOTECA</p>
     <h1>Biblioteca</h1>
     <p class="lede">Uma livraria digital: livros organizados em listas, com capa, título, autor e arquivo para baixar.</p>
@@ -755,13 +748,6 @@ const html = `<!doctype html>
   </div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <div class="box">
-      <p>Esta página é gerada em tempo de build a partir dos EPUBs em <code>public/books/files/&lt;lista&gt;/</code> e dos arquivos de correção em <code>content/books/&lt;lista&gt;/</code> — título, autor, capa, formato e tamanho vêm do próprio arquivo, e um livro pode entrar em várias listas ou baixar de um link externo. Como funciona: <code>docs/BIBLIOTECA.md</code> no repositório.</p>
-    </div>
-  </div>
-</footer>
 
 <script>
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,""); }
@@ -796,6 +782,27 @@ var spy = new IntersectionObserver(function(entries){
   });
 }, { rootMargin: "-30% 0px -55% 0px" });
 document.querySelectorAll("section.shelf").forEach(function(s){ spy.observe(s); });
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("theme-toggle");
+  if(!btn)return;
+  function sync(){
+    var dark=document.documentElement.dataset.theme!=="light";
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    document.getElementById("theme-icon").textContent=dark?"☀":"☾";
+    document.getElementById("theme-label").textContent=dark?"Tema claro":"Tema escuro";
+    var m=document.querySelector('meta[name="color-scheme"]');
+    if(m)m.setAttribute("content",dark?"dark":"light");
+  }
+  btn.addEventListener("click",function(){
+    var next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem("axioslab-tema",next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
 </script>
 </body>
 </html>
