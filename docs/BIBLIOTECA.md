@@ -7,7 +7,8 @@ status de leitura.
 
 Na listagem do blog, a Biblioteca não é um post comum: marcada com
 `featured: true` em `src/data/blog.ts`, ela aparece como destaque fixo
-acima da lista de posts, separada deles. Como todo item do blog, ela é
+acima da lista de posts, separada deles, e sem tag — não entra nos
+filtros de tag do blog. Como todo item do blog, ela é
 um mini-site: uma página web
 autocontida em `public/blog/biblioteca/index.html`, com estilo próprio
 (IBM Plex, tema escuro por padrão com alternância para claro salva

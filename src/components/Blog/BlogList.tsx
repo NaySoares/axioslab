@@ -32,9 +32,11 @@ function BlogCard({ post, fixed = false }: { post: IBlogItem; fixed?: boolean })
         </div>
         <div className="flex flex-1 flex-col justify-center p-5 font-geistMono sm:p-7">
           <p className="flex flex-wrap items-center gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
-              {post.tags.join(" · ")}
-            </span>
+            {post.tags.length > 0 && (
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-torii">
+                {post.tags.join(" · ")}
+              </span>
+            )}
             {fixed && (
               <span className="rounded-md border border-[#404040]/50 bg-[#262626] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-textSecondary">
                 Fixo
@@ -77,14 +79,15 @@ export function BlogList({ posts }: { posts: IBlogItem[] }) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("Todos");
 
-  const tags = ["Todos", "Biblioteca", "Tecnologia", "Indústria", "Brasil", "Curiosidades", "Pensamentos"];
+  const tags = ["Todos", "Tecnologia", "Indústria", "Brasil", "Curiosidades", "Pensamentos"];
 
   const featured = posts.find((post) => post.featured);
   const regularPosts = useMemo(() => posts.filter((post) => !post.featured), [posts]);
   // Post fixo só na visão limpa (sem busca nem filtro). Com busca/filtro
   // ativo, ele sai do topo e só aparece se combinar, como card comum
   // nos resultados — assim nunca aparece duas vezes nem some de vez
-  // para quem busca "biblioteca" ou filtra pela tag dela.
+  // para quem busca "biblioteca" (pelo título/descrição; ela não tem
+  // tag, então nenhum filtro de tag a encontra).
   const isFiltering = tag !== "Todos" || query.trim() !== "";
 
   const filtered = useMemo(() => {

@@ -42,7 +42,8 @@ export const blogItems: IBlogItem[] = [
       "Uma livraria digital: livros organizados em listas, com capa, título, autor e arquivo para baixar.",
     date: "2027-01-01",
     cover: "/posts/biblioteca.svg",
-    tags: ["Biblioteca"],
+    // Sem tag: não é um post, então não entra nos filtros de tag.
+    tags: [],
     featured: true,
   },
   {
