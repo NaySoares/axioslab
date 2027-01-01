@@ -37,8 +37,8 @@ export interface IPost {
 
 const postsDir = path.join(process.cwd(), "content", "posts");
 
-/** Slugs que são rotas próprias do blog, não posts (ex.: a página da Estante). */
-const reservedSlugs = new Set(["estante"]);
+/** Slugs que são rotas próprias do blog, não posts (a Biblioteca e o redirecionamento da antiga Estante). */
+const reservedSlugs = new Set(["biblioteca", "estante"]);
 
 /**
  * Posts-exceção: aparecem na listagem como os outros (o .md alimenta título,

@@ -7,9 +7,9 @@ software.
 - **Home**: apresentação, sobre, skills clicáveis (cada uma mostra onde
   foi usada), trajetória, educação, certificações e projetos, como
   registro pessoal. O currículo fica disponível em PDF.
-- **Blog** (`/blog/`): no topo, o card fixo da **Estante**, que abre a
-  página própria dos livros (`/blog/estante/`, com busca, filtro
-  lido/lendo e ordenação); abaixo, os posts.
+- **Blog** (`/blog/`): no topo, o card fixo da **Biblioteca**, que abre
+  a página própria dos livros (`/blog/biblioteca/`, listas com capa,
+  autor e download, com busca); abaixo, os posts.
 
 O site é 100% estático (exportação do Next.js): não há backend, banco nem
 painel administrativo. Todo o conteúdo entra por commit.
@@ -36,9 +36,11 @@ pnpm build      # gera a exportação estática em out/
 
 ```
 content/posts/     posts do blog em Markdown (um .md por post)
-docs/DEPLOY.md     passo a passo de deploy (Vercel e S3 + CloudFront)
+content/books/     correções dos livros da Biblioteca (um .json por livro)
+docs/              DEPLOY.md, BIBLIOTECA.md, POSTS-PERSONALIZADOS.md
 public/            imagens, capas, currículo (public/docs/) e livros (public/books/)
-src/app/           rotas: /, /blog/, /blog/estante/, /blog/[slug]/, sitemap, robots, 404
+scripts/           build-books.mjs: gera os dados da Biblioteca dos EPUBs
+src/app/           rotas: /, /blog/, /blog/biblioteca/, /blog/[slug]/, sitemap, robots, 404
 src/components/    componentes da interface
 src/data/          dados do site (experiências, skills, projetos, livros…)
 src/lib/posts.ts   leitura dos posts em tempo de build
@@ -71,21 +73,25 @@ As categorias (`subject`) do filtro do blog são: `Tecnologia`,
 4. `pnpm build` para conferir e commit. A listagem, a página do post, os
    metadados de compartilhamento e o sitemap são gerados automaticamente.
 
-## Como editar a Estante (livros)
+## Como editar a Biblioteca (livros)
 
-Tudo fica em `src/data/books.ts`, comentado no próprio arquivo: troque as
-entradas de exemplo pelos livros reais, coloque a capa em `public/books/` e
-o arquivo para download em `public/books/files/`, apontando `cover` e
-`downloadUrl`. Enquanto `downloadUrl` estiver vazio, o site mostra
-"Download em breve". A página da Estante (`/blog/estante/`) tem busca,
-filtro lido/lendo e ordenação por nota, título ou mais recentes
-(`addedAt`), então a lista pode crescer sem mudar código. O slug
-`estante` é reservado: um post não pode se chamar `estante.md`.
+A Biblioteca (`/blog/biblioteca/`) é uma livraria digital: listas de
+livros só com capa, título, autor e download — sem review nem nota.
+Ninguém cadastra livro em código: `scripts/build-books.mjs` roda antes
+de `pnpm dev`/`pnpm build` e gera `src/data/books.generated.json` a
+partir dos EPUBs em `public/books/files/<lista>/` (título, autor, capa,
+formato e tamanho extraídos do arquivo; a pasta é a lista) e dos
+arquivos de correção em `content/books/<lista>/<slug>.json`, que vencem
+o EPUB campo a campo e também representam sozinhos um livro sem
+arquivo — inclusive com `link` externo de download, para não pesar o
+site. A ordem das listas fica em `content/books/listas.json`. Guia
+completo, com exemplos: [docs/BIBLIOTECA.md](docs/BIBLIOTECA.md). Os
+slugs `biblioteca` e `estante` são reservados: um post não pode se
+chamar `biblioteca.md` nem `estante.md` (a antiga Estante redireciona
+para a Biblioteca).
 
 ## Placeholders para trocar
 
-- **Livros da Estante**: entradas de exemplo em `src/data/books.ts` e capas
-  `public/books/exemplo-*.svg`.
 - **Posts de exemplo**: arquivos `content/posts/exemplo-*.md`, marcados com
   `[Exemplo]` no título.
 - **Link do SalgaApp**: `https://salgaapp.example.com` (fictício, marcado

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BackgroundGrid } from "@/src/components/BackgroundGrid";
 import { Footer } from "@/src/components/Footer";
 import { MarkSubtitle } from "@/src/components/MarkSubtitle";
-import { EstanteCard } from "@/src/components/Blog/EstanteCard";
+import { BibliotecaCard } from "@/src/components/Blog/EstanteCard";
 import { BlogList } from "@/src/components/Blog/BlogList";
 import { Reveal } from "@/src/components/Reveal";
 import { getAllPosts } from "@/src/lib/posts";
@@ -10,11 +10,11 @@ import { getAllPosts } from "@/src/lib/posts";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Estante de leituras e textos de Elienai Soares sobre tecnologia, curiosidades e pensamentos.",
+    "Biblioteca e textos de Elienai Soares sobre tecnologia, curiosidades e pensamentos.",
   openGraph: {
     title: "Blog — Axios Lab",
     description:
-      "Estante de leituras e textos sobre tecnologia, curiosidades e pensamentos.",
+      "Biblioteca e textos sobre tecnologia, curiosidades e pensamentos.",
     url: "https://axioslab.com.br/blog/",
     images: [{ url: "/posts/post-01.jpg", alt: "Blog do Axios Lab" }],
   },
@@ -43,7 +43,7 @@ export default function BlogPage() {
         </Reveal>
 
         <div className="mt-10">
-          <EstanteCard />
+          <BibliotecaCard />
         </div>
 
         <section aria-labelledby="posts-titulo" className="mt-16">

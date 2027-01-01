@@ -2,7 +2,7 @@
 
 O site é uma exportação estática do Next.js (`pnpm build` gera a pasta
 `out/` com HTML, CSS, JS e imagens). Não há servidor, API nem banco: os
-posts em Markdown e os dados da Estante são lidos em tempo de build e
+posts em Markdown e os dados da Biblioteca são gerados em tempo de build e
 publicar conteúdo novo é commitar e deixar o deploy rodar.
 
 Dois caminhos funcionam bem. A recomendação para este site é a **Vercel**;

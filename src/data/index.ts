@@ -4,7 +4,7 @@ import { professionalExperiences } from "./professional";
 import { educationExperiences } from "./education";
 import { projectExperiences } from "./project";
 import { courses } from "./courses";
-import { books, booksIntro } from "./books";
+import { bookLists, books } from "./books";
 
 import type { IProfessionalExperience } from "./professional";
 import type { IEducationExperience } from "./education";
@@ -12,7 +12,7 @@ import type { IProjectExperience } from "./project";
 import type { ISkill } from "./skills";
 import type { ICertificate } from "./certificates";
 import type { ICourse } from "./courses";
-import type { IBook } from "./books";
+import type { IBook, IBookDownload, IBookList } from "./books";
 
 export {
   skills,
@@ -22,7 +22,7 @@ export {
   projectExperiences,
   courses,
   books,
-  booksIntro,
+  bookLists,
   listCategories,
 };
 export type {
@@ -33,4 +33,6 @@ export type {
   ICertificate,
   ICourse,
   IBook,
+  IBookDownload,
+  IBookList,
 };

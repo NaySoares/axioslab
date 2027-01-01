@@ -1,50 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BackgroundGrid } from "@/src/components/BackgroundGrid";
-import { Footer } from "@/src/components/Footer";
-import { MarkSubtitle } from "@/src/components/MarkSubtitle";
-import { EstanteList } from "@/src/components/Blog/EstanteList";
-import { Reveal } from "@/src/components/Reveal";
-import { books, booksIntro } from "@/src/data";
 
+/**
+ * A antiga Estante virou a Biblioteca (/blog/biblioteca/).
+ * Esta rota fica só como redirecionamento estático, para links
+ * antigos continuarem funcionando.
+ */
 export const metadata: Metadata = {
-  title: "Estante",
-  description:
-    "Os livros que Elienai Soares leu ou está lendo, com nota, comentário e download.",
-  openGraph: {
-    title: "Estante — Axios Lab",
-    description: "Livros lidos ou em leitura, com nota e comentário.",
-    url: "https://axioslab.com.br/blog/estante/",
-    images: [{ url: "/posts/post-01.jpg", alt: "Estante do Axios Lab" }],
-  },
+  title: "Biblioteca",
+  robots: { index: false, follow: true },
 };
 
-export default function EstantePage() {
+export default function EstanteRedirectPage() {
   return (
-    <BackgroundGrid>
-      <main className="relative mx-auto w-full max-w-400 px-4 pb-16 pt-28 font-sans sm:px-8 md:pt-32 lg:px-16 2xl:px-24">
-        <Reveal>
-          <Link
-            href="/blog/"
-            className="font-geistMono text-sm text-textSecondary transition-colors hover:text-textPrimary"
-          >
-            ← Voltar para o blog
-          </Link>
-          <div className="mt-8">
-            <MarkSubtitle>Estante</MarkSubtitle>
-            <h1 className="mt-4 font-display text-4xl font-bold text-textPrimary md:text-6xl">
-              O que estou lendo
-            </h1>
-            <p className="mt-4 max-w-2xl font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[17px]">
-              {booksIntro}
-            </p>
-          </div>
-        </Reveal>
-        <div className="mt-10">
-          <EstanteList books={books} />
-        </div>
-      </main>
-      <Footer />
-    </BackgroundGrid>
+    <main className="mx-auto flex min-h-[60vh] w-full max-w-2xl flex-col items-start justify-center px-4 pb-16 pt-28 font-sans sm:px-8">
+      {/* Redirecionamento estático (o export não tem servidor para 301). */}
+      <meta httpEquiv="refresh" content="0; url=/blog/biblioteca/" />
+      <h1 className="font-display text-3xl font-bold text-textPrimary md:text-4xl">
+        A Estante virou Biblioteca
+      </h1>
+      <p className="mt-4 font-body text-[15px] font-light leading-relaxed text-textSecondary md:text-[17px]">
+        Os livros agora ficam organizados em listas, em{" "}
+        <Link
+          href="/blog/biblioteca/"
+          className="text-textPrimary underline decoration-torii decoration-2 underline-offset-4"
+        >
+          /blog/biblioteca/
+        </Link>
+        . Se o redirecionamento automático não acontecer, é só clicar.
+      </p>
+    </main>
   );
 }

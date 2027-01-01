@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "books": "node scripts/build-books.mjs",
+    "dev": "node scripts/build-books.mjs && next dev",
+    "build": "node scripts/build-books.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"

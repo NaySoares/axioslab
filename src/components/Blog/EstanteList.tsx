@@ -1,118 +1,161 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import type { IBook } from "../../data";
+/**
+ * Biblioteca: listas editoriais de livros (América, Europa, …), cada uma
+ * como uma seção da página, com busca por título/autor e índice em
+ * pílulas fixo que acompanha a rolagem. Sem review, nota ou status:
+ * capa, título, autor e download.
+ */
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { IBookList } from "../../data";
 import { BookCard } from "./BookCard";
 
-type StatusFilter = "todos" | "lido" | "lendo";
-type SortOrder = "recentes" | "nota" | "titulo";
+function normalize(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR");
+}
 
-const statusOptions: { value: StatusFilter; label: string }[] = [
-  { value: "todos", label: "Todos" },
-  { value: "lido", label: "Lidos" },
-  { value: "lendo", label: "Lendo agora" },
-];
-
-export function EstanteList({ books }: { books: IBook[] }) {
+export function BibliotecaList({ lists }: { lists: IBookList[] }) {
   const [query, setQuery] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("todos");
-  const [sort, setSort] = useState<SortOrder>("recentes");
+  const [activeList, setActiveList] = useState<string | null>(
+    lists[0]?.id ?? null,
+  );
+  const sectionRefs = useRef(new Map<string, HTMLElement>());
 
-  const filtered = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase("pt-BR");
-    const result = books.filter((book) => {
-      const matchesStatus = status === "todos" || book.status === status;
-      const haystack = [book.title, book.author, book.comment]
-        .join(" ")
-        .toLocaleLowerCase("pt-BR");
-      return matchesStatus && (!term || haystack.includes(term));
-    });
-    switch (sort) {
-      case "nota":
-        return [...result].sort((a, b) => b.rating - a.rating);
-      case "titulo":
-        return [...result].sort((a, b) =>
-          a.title.localeCompare(b.title, "pt-BR"),
-        );
-      default:
-        // Recentes: addedAt mais novo primeiro; sem data, vale a ordem do arquivo.
-        return [...result].sort((a, b) =>
-          (b.addedAt ?? "").localeCompare(a.addedAt ?? ""),
-        );
+  const visibleLists = useMemo(() => {
+    const term = normalize(query.trim());
+    if (!term) return lists;
+    return lists
+      .map((list) => ({
+        ...list,
+        books: list.books.filter((book) =>
+          normalize(`${book.title} ${book.author}`).includes(term),
+        ),
+      }))
+      .filter((list) => list.books.length > 0);
+  }, [lists, query]);
+
+  const totalBooks = useMemo(
+    () =>
+      new Set(lists.flatMap((list) => list.books).map((book) => book.id))
+        .size,
+    [lists],
+  );
+  const visibleBooks = useMemo(
+    () =>
+      new Set(
+        visibleLists.flatMap((list) => list.books).map((book) => book.id),
+      ).size,
+    [visibleLists],
+  );
+
+  // Pílula ativa = seção que está passando pela faixa superior da tela.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveList(entry.target.id.replace(/^lista-/, ""));
+          }
+        }
+      },
+      { rootMargin: "-30% 0px -60% 0px" },
+    );
+    for (const section of sectionRefs.current.values()) {
+      observer.observe(section);
     }
-  }, [books, query, status, sort]);
+    return () => observer.disconnect();
+  }, [visibleLists]);
 
   return (
     <div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por status de leitura">
-          {statusOptions.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={status === option.value}
-              onClick={() => setStatus(option.value)}
-              className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 font-geistMono text-xs transition-colors ${
-                status === option.value
-                  ? "border-torii bg-torii text-washi"
-                  : "border-[#333]/70 text-textSecondary hover:border-[#555] hover:text-textPrimary"
-              }`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="block sm:w-64">
-            <span className="sr-only">Buscar na estante</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar título ou autor…"
-              className="min-h-11 w-full rounded-md border border-[#333]/70 bg-surface px-4 py-2 font-geistMono text-sm text-textPrimary placeholder:text-muted"
-            />
-          </label>
-          <label className="flex items-center gap-2 font-geistMono text-xs text-textSecondary">
-            Ordenar
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value as SortOrder)}
-              className="min-h-11 cursor-pointer rounded-md border border-[#333]/70 bg-surface px-3 py-2 text-sm text-textPrimary"
-            >
-              <option value="recentes">Mais recentes</option>
-              <option value="nota">Maior nota</option>
-              <option value="titulo">Título</option>
-            </select>
-          </label>
-        </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-geistMono text-xs text-textSecondary" aria-live="polite">
+          {query.trim()
+            ? `${visibleBooks} de ${totalBooks} ${totalBooks === 1 ? "livro" : "livros"}`
+            : `${totalBooks} ${totalBooks === 1 ? "livro" : "livros"} em ${lists.length} ${lists.length === 1 ? "lista" : "listas"}`}
+        </p>
+        <label className="block sm:w-72">
+          <span className="sr-only">Buscar na biblioteca</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Buscar título ou autor…"
+            className="min-h-11 w-full rounded-full border border-[#333]/70 bg-surface px-5 py-2 font-geistMono text-sm text-textPrimary placeholder:text-muted"
+          />
+        </label>
       </div>
 
-      <p className="mt-6 font-geistMono text-xs text-textSecondary" aria-live="polite">
-        {filtered.length} de {books.length}{" "}
-        {books.length === 1 ? "livro" : "livros"}
-      </p>
+      {visibleLists.length > 0 && (
+        <nav
+          aria-label="Listas da biblioteca"
+          className="sticky top-16 z-40 -mx-4 mt-6 overflow-x-auto bg-[#0a0a0a]/85 px-4 py-3 backdrop-blur-md sm:-mx-8 sm:px-8 lg:-mx-16 lg:px-16"
+        >
+          <ul className="flex w-max gap-2">
+            {visibleLists.map((list) => (
+              <li key={list.id}>
+                <a
+                  href={`#lista-${list.id}`}
+                  aria-current={activeList === list.id ? "true" : undefined}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 font-geistMono text-xs no-underline transition-colors ${
+                    activeList === list.id
+                      ? "border-torii bg-torii text-washi"
+                      : "border-[#333]/70 text-textSecondary hover:border-[#555] hover:text-textPrimary"
+                  }`}
+                >
+                  {list.title}
+                  <span aria-hidden="true" className="opacity-70">
+                    {list.books.length}
+                  </span>
+                  <span className="sr-only">
+                    ({list.books.length}{" "}
+                    {list.books.length === 1 ? "livro" : "livros"})
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
-      {filtered.length === 0 ? (
+      {visibleLists.length === 0 ? (
         <p className="py-16 text-center font-body text-lg text-textSecondary">
           Nenhum livro encontrado para essa busca.
         </p>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((book) => (
-            <motion.div
-              key={book.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="h-full"
-            >
-              <BookCard book={book} />
-            </motion.div>
-          ))}
-        </div>
+        visibleLists.map((list) => (
+          <section
+            key={list.id}
+            id={`lista-${list.id}`}
+            ref={(element) => {
+              if (element) sectionRefs.current.set(list.id, element);
+              else sectionRefs.current.delete(list.id);
+            }}
+            aria-labelledby={`lista-${list.id}-titulo`}
+            className="mt-14 scroll-mt-36 first:mt-10"
+          >
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[#2a2a2a]/80 pb-4">
+              <h2
+                id={`lista-${list.id}-titulo`}
+                className="font-display text-3xl font-bold text-textPrimary md:text-4xl"
+              >
+                {list.title}
+              </h2>
+              <p className="font-geistMono text-xs uppercase tracking-[0.18em] text-textSecondary">
+                {list.books.length}{" "}
+                {list.books.length === 1 ? "livro" : "livros"}
+              </p>
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+              {list.books.map((book) => (
+                <BookCard key={book.id} book={book} />
+              ))}
+            </div>
+          </section>
+        ))
       )}
     </div>
   );
