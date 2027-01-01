@@ -7,9 +7,10 @@ software.
 - **Home**: apresentação, sobre, skills clicáveis (cada uma mostra onde
   foi usada), trajetória, educação, certificações e projetos, como
   registro pessoal. O currículo fica disponível em PDF.
-- **Blog** (`/blog/`): no topo, o card fixo da **Estante**, que abre a
-  página própria dos livros (`/blog/estante/`, com busca, filtro
-  lido/lendo e ordenação); abaixo, os posts.
+- **Blog** (`/blog/`): lista de itens, e cada item é um **mini-site**
+  próprio em `public/blog/<pasta>/index.html` — página web autocontida,
+  com estilo próprio, fora do padrão do site. Kindle, JSON e Biblioteca
+  já são assim. Não há Markdown nem sistema de slug.
 
 O site é 100% estático (exportação do Next.js): não há backend, banco nem
 painel administrativo. Todo o conteúdo entra por commit.
@@ -17,7 +18,7 @@ painel administrativo. Todo o conteúdo entra por commit.
 ## Stack
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion ·
-react-markdown (remark-gfm + rehype-highlight) · pnpm
+pnpm
 
 ## Como rodar
 
@@ -35,59 +36,50 @@ pnpm build      # gera a exportação estática em out/
 ## Estrutura
 
 ```
-content/posts/     posts do blog em Markdown (um .md por post)
-docs/DEPLOY.md     passo a passo de deploy (Vercel e S3 + CloudFront)
+content/books/     correções dos livros da Biblioteca (um .json por livro)
+docs/              DEPLOY.md, BIBLIOTECA.md, POSTS-PERSONALIZADOS.md
+public/blog/       mini-sites dos itens do blog (um index.html por item)
 public/            imagens, capas, currículo (public/docs/) e livros (public/books/)
-src/app/           rotas: /, /blog/, /blog/estante/, /blog/[slug]/, sitemap, robots, 404
+scripts/           build-books.mjs: gera o mini-site da Biblioteca dos EPUBs
+src/app/           rotas: /, /blog/, sitemap, robots, 404
 src/components/    componentes da interface
-src/data/          dados do site (experiências, skills, projetos, livros…)
-src/lib/posts.ts   leitura dos posts em tempo de build
+src/data/          dados do site (experiências, skills, projetos, blog…)
+src/data/blog.ts   itens da listagem do blog (href literal de cada mini-site)
 src/utils/         datas (pt-BR, sem bug de fuso) e skills
 ```
 
-## Como publicar um post
+## Como publicar um item do blog
 
-1. Crie `content/posts/meu-post.md` (o nome do arquivo vira o endereço:
-   `/blog/meu-post/`).
-2. Coloque a capa em `public/posts/` (ex.: `public/posts/meu-post.jpg`).
-3. Comece o arquivo com o cabeçalho abaixo e escreva em Markdown:
+Cada item é um mini-site: uma página web própria, sem seguir o padrão
+visual do site. Em 3 passos:
 
-```markdown
----
-title: "Título do post"
-description: "Resumo de uma ou duas linhas, usado na listagem e no compartilhamento."
-date: "2026-01-15"
-cover: "/posts/meu-post.jpg"
-subject: "Tecnologia"
-skills: ["PostgreSQL", "Performance"]
----
+1. Coloque a página autocontida em `public/blog/<pasta>/index.html`
+   (CSS e JS embutidos; o endereço vira `/blog/<pasta>/`).
+2. Coloque a capa da listagem em `public/posts/`.
+3. Adicione a entrada em `src/data/blog.ts` (`href` literal, título,
+   descrição, data, capa, tags e, se for texto, `readingMinutes`).
 
-Texto do post em Markdown, com **negrito**, listas, tabelas e blocos de código.
-```
+A listagem ordena por data e o sitemap sai dessa lista. Como construir
+a página no padrão visual dos posts: [docs/POSTS-PERSONALIZADOS.md](docs/POSTS-PERSONALIZADOS.md).
 
-As categorias (`subject`) do filtro do blog são: `Tecnologia`,
-`Curiosidades` e `Pensamentos`.
+## Como editar a Biblioteca (livros)
 
-4. `pnpm build` para conferir e commit. A listagem, a página do post, os
-   metadados de compartilhamento e o sitemap são gerados automaticamente.
-
-## Como editar a Estante (livros)
-
-Tudo fica em `src/data/books.ts`, comentado no próprio arquivo: troque as
-entradas de exemplo pelos livros reais, coloque a capa em `public/books/` e
-o arquivo para download em `public/books/files/`, apontando `cover` e
-`downloadUrl`. Enquanto `downloadUrl` estiver vazio, o site mostra
-"Download em breve". A página da Estante (`/blog/estante/`) tem busca,
-filtro lido/lendo e ordenação por nota, título ou mais recentes
-(`addedAt`), então a lista pode crescer sem mudar código. O slug
-`estante` é reservado: um post não pode se chamar `estante.md`.
+A Biblioteca (`/blog/biblioteca/`) é uma livraria digital: listas de
+livros só com capa, título, autor e download — sem review nem nota.
+Ninguém cadastra livro em código: `scripts/build-books.mjs` roda antes
+de `pnpm dev`/`pnpm build` e gera o mini-site
+`public/blog/biblioteca/index.html` a partir dos EPUBs em `public/books/files/<lista>/` (título, autor, capa,
+formato e tamanho extraídos do arquivo; a pasta é a lista) e dos
+arquivos de correção em `content/books/<lista>/<slug>.json`, que vencem
+o EPUB campo a campo e também representam sozinhos um livro sem
+arquivo — inclusive com `link` externo de download, para não pesar o
+site. A ordem das listas fica em `content/books/listas.json`. Guia
+completo, com exemplos: [docs/BIBLIOTECA.md](docs/BIBLIOTECA.md). A
+antiga Estante (`/blog/estante/`) é um arquivo estático que redireciona
+para a Biblioteca.
 
 ## Placeholders para trocar
 
-- **Livros da Estante**: entradas de exemplo em `src/data/books.ts` e capas
-  `public/books/exemplo-*.svg`.
-- **Posts de exemplo**: arquivos `content/posts/exemplo-*.md`, marcados com
-  `[Exemplo]` no título.
 - **Link do SalgaApp**: `https://salgaapp.example.com` (fictício, marcado
   "em breve") em `src/data/professional.ts` e `src/data/project.ts`.
 
