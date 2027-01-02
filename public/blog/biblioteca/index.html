@@ -89,6 +89,8 @@
   .pill.active .n{color:rgba(255,255,255,.75)}
   section.shelf{padding:52px 0 6px;scroll-margin-top:76px}
   .shelf-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .shelf-head:has(+ .shelf-note){margin-bottom:8px}
+  .shelf-note{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:620px}
   .shelf-head h2{
     font-family:"IBM Plex Serif",serif;font-weight:500;letter-spacing:-.01em;
     font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0;
@@ -225,6 +227,7 @@
 <main class="wrap" id="shelves">
     <section class="shelf" id="america">
       <div class="shelf-head"><h2>América</h2><span class="count">1 livro</span></div>
+      <p class="shelf-note">Uma seleção do continente — do romance brasileiro ao realismo mágico.</p>
       <div class="grid">
     <article class="book" data-search="as vacas não me olham mais na cara dora freid">
       <div class="cover cover-img"><img src="/books/capa_as_vacas_nao_me_olham_mais_na_cara.jpg" alt="Capa de As vacas não me olham mais na cara, de Dora Freid" loading="lazy"></div>
