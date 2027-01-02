@@ -1,18 +1,22 @@
 [
   {
     "id": "america",
-    "title": "América"
+    "title": "América",
+    "description": "Uma seleção do continente — do romance brasileiro ao realismo mágico."
   },
   {
     "id": "europa",
-    "title": "Europa"
+    "title": "Europa",
+    "description": "Clássicos europeus, do século XVII ao XX."
   },
   {
     "id": "africa",
-    "title": "África"
+    "title": "África",
+    "description": "Romances africanos em português, inglês e francês."
   },
   {
     "id": "asia",
-    "title": "Ásia"
+    "title": "Ásia",
+    "description": "Do Japão do século XI à Índia contemporânea."
   }
 ]

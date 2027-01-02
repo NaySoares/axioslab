@@ -156,11 +156,12 @@ cria a lista automaticamente (entra no fim da página).
 
 ## Criar uma lista nova
 
-A ordem e os títulos das listas ficam em `content/books/listas.json`:
+A ordem, os títulos e as descrições das listas ficam em
+`content/books/listas.json`:
 
 ```json
 [
-  { "id": "america", "title": "América" },
+  { "id": "america", "title": "América", "description": "Uma seleção do continente — do romance brasileiro ao realismo mágico." },
   { "id": "europa", "title": "Europa" },
   { "id": "africa", "title": "África" },
   { "id": "asia", "title": "Ásia" }
@@ -171,7 +172,9 @@ O `id` é o nome da pasta (`public/books/files/<id>/` e
 `content/books/<id>/`). Para uma lista nova, adicione a entrada aqui
 (na posição em que ela deve aparecer) e crie as pastas com os livros.
 Lista sem nenhum livro não aparece na página. Pasta encontrada sem
-cadastro entra no fim, com o título derivado do nome da pasta.
+cadastro entra no fim, com o título derivado do nome da pasta. O campo
+`description` é opcional: é a frase exibida abaixo do título da lista;
+sem ele, nenhum parágrafo aparece.
 
 ## Capas: manual, extraída ou tipográfica
 

@@ -17,8 +17,10 @@
  *    vez de um arquivo local). Sem `file` e sem `link`, o livro aparece
  *    sem botão de download.
  *
- * Ordem e títulos das listas: content/books/listas.json
- * ([{ "id": "america", "title": "América" }, ...]). Lista encontrada sem
+ * Ordem, títulos e descrições das listas: content/books/listas.json
+ * ([{ "id": "america", "title": "América", "description": "..." }, ...]).
+ * A description é opcional: frase exibida abaixo do título da lista;
+ * sem ela, nenhum parágrafo é renderizado. Lista encontrada sem
  * cadastro entra no fim, com o título derivado do id.
  *
  * Sem dependências: o EPUB é um ZIP, lido aqui pelo diretório central e
@@ -276,6 +278,7 @@ if (fs.existsSync(listsFile)) {
       registeredLists.push({
         id: String(entry.id),
         title: String(entry.title ?? titleFromId(String(entry.id))),
+        description: entry.description ? String(entry.description) : "",
       });
     }
   }
@@ -451,6 +454,7 @@ const lists = registeredLists
   .map((list) => ({
     id: list.id,
     title: list.title,
+    description: list.description ?? "",
     books: books
       .filter((entry) => entry.listIds.includes(list.id))
       .map((entry) => entry.book)
@@ -537,7 +541,8 @@ const pillsHtml = lists
 const sectionsHtml = lists
   .map(
     (list) => `<section class="shelf" id="${escapeHtml(list.id)}">
-      <div class="shelf-head"><h2>${escapeHtml(list.title)}</h2><span class="count">${list.books.length} ${list.books.length === 1 ? "livro" : "livros"}</span></div>
+      <div class="shelf-head"><h2>${escapeHtml(list.title)}</h2><span class="count">${list.books.length} ${list.books.length === 1 ? "livro" : "livros"}</span></div>${list.description ? `
+      <p class="shelf-note">${escapeHtml(list.description)}</p>` : ""}
       <div class="grid">
     ${list.books.map(bookHtml).join("\n    ")}
       </div>
@@ -636,6 +641,8 @@ const html = `<!doctype html>
   .pill.active .n{color:rgba(255,255,255,.75)}
   section.shelf{padding:52px 0 6px;scroll-margin-top:76px}
   .shelf-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .shelf-head:has(+ .shelf-note){margin-bottom:8px}
+  .shelf-note{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:620px}
   .shelf-head h2{
     font-family:"IBM Plex Serif",serif;font-weight:500;letter-spacing:-.01em;
     font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0;
